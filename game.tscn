@@ -4,20 +4,30 @@
 
 [sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_3tyr6"]
 
-[node name="Node2D" type="Node2D" unique_id=1607646857]
+[node name="Node2D" type="Node2D" unique_id=659922466]
 
-[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1915422731]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 464.0
-offset_top = 332.0
-offset_right = 678.0
-offset_bottom = 359.0
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2081766297]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBox" type="VBoxContainer" parent="MarginContainer" unique_id=511749921]
+layout_mode = 2
+alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer/VBox" unique_id=1915422731]
+custom_minimum_size = Vector2(300, 25)
+layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 step = 0.0
