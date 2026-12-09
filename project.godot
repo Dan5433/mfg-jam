@@ -11,8 +11,13 @@ config_version=5
 [application]
 
 config/name="MFG Jam"
+run/main_scene="uid://b7oa1mnuglxx"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[audio]
+
+driver/enable_input=true
 
 [display]
 
