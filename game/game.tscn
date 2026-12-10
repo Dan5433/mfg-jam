@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://3duxg57kgfmm" path="res://scripts/volume_bar_stream.gd" id="1_l1rk1"]
 [ext_resource type="Script" uid="uid://dvg82kpqrmqnq" path="res://game/volume_bar.gd" id="1_vasa2"]
+[ext_resource type="Script" uid="uid://b3dbw6bjtyb6c" path="res://game/stamina_bar.gd" id="2_h7iqs"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vasa2"]
 bg_color = Color(0.73333335, 0.039215688, 0.11764706, 1)
@@ -32,8 +33,8 @@ corner_radius_bottom_left = 6
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 1920.0
-offset_bottom = 1080.0
+offset_right = 1280.0
+offset_bottom = 720.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
@@ -44,11 +45,12 @@ theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
 [node name="VolumeBar" type="ProgressBar" parent="MarginContainer" unique_id=1915422731]
-custom_minimum_size = Vector2(300, 25)
+custom_minimum_size = Vector2(200, 25)
 layout_mode = 2
 size_flags_horizontal = 8
 step = 0.0
 script = ExtResource("1_vasa2")
+rage_volume_threshold = 1.0
 
 [node name="Label" type="Label" parent="MarginContainer/VolumeBar" unique_id=44594246]
 layout_mode = 1
@@ -64,13 +66,12 @@ text = "Volume"
 vertical_alignment = 1
 
 [node name="RageBar" type="ProgressBar" parent="MarginContainer" unique_id=560290366]
-custom_minimum_size = Vector2(300, 25)
+custom_minimum_size = Vector2(400, 30)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_styles/fill = SubResource("StyleBoxFlat_vasa2")
 max_value = 20.0
 step = 0.0
-value = 20.0
 
 [node name="Label" type="Label" parent="MarginContainer/RageBar" unique_id=1014733870]
 layout_mode = 1
@@ -87,11 +88,12 @@ vertical_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1274076634]
 layout_mode = 2
+offset_transform_position = Vector2(0, -20)
 theme_override_constants/separation = 25
 alignment = 2
 
 [node name="HealthBar" type="ProgressBar" parent="MarginContainer/VBoxContainer" unique_id=285175743]
-custom_minimum_size = Vector2(300, 25)
+custom_minimum_size = Vector2(300, 20)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
@@ -113,13 +115,14 @@ text = "Health"
 vertical_alignment = 1
 
 [node name="StaminaBar" type="ProgressBar" parent="MarginContainer/VBoxContainer" unique_id=1479319584]
-custom_minimum_size = Vector2(300, 25)
+custom_minimum_size = Vector2(300, 20)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
 theme_override_styles/fill = SubResource("StyleBoxFlat_h7iqs")
+max_value = 12.0
 step = 0.0
-value = 100.0
+script = ExtResource("2_h7iqs")
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/StaminaBar" unique_id=715277423]
 layout_mode = 1
