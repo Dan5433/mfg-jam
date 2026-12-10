@@ -3,6 +3,11 @@
 [ext_resource type="Script" uid="uid://3duxg57kgfmm" path="res://scripts/volume_bar_stream.gd" id="1_l1rk1"]
 [ext_resource type="Script" uid="uid://dvg82kpqrmqnq" path="res://game/volume_bar.gd" id="1_vasa2"]
 [ext_resource type="Script" uid="uid://b3dbw6bjtyb6c" path="res://game/stamina_bar.gd" id="2_h7iqs"]
+[ext_resource type="Texture2D" uid="uid://68hlwvfckl48" path="res://sprites/circle.png" id="4_4fuuu"]
+[ext_resource type="Script" uid="uid://kt4vxmhjap7q" path="res://game/player.gd" id="4_dxrkv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3tyr6"]
+radius = 50.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vasa2"]
 bg_color = Color(0.73333335, 0.039215688, 0.11764706, 1)
@@ -29,7 +34,27 @@ corner_radius_bottom_left = 6
 
 [node name="Node2D" type="Node2D" unique_id=659922466]
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2081766297]
+[node name="Player" type="CharacterBody2D" parent="." unique_id=37935650]
+position = Vector2(640, 360)
+script = ExtResource("4_dxrkv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=154879196]
+shape = SubResource("CircleShape2D_3tyr6")
+
+[node name="Body" type="Sprite2D" parent="Player" unique_id=1229773663]
+texture = ExtResource("4_4fuuu")
+
+[node name="Right Hand" type="Sprite2D" parent="Player" unique_id=1031963895]
+position = Vector2(65, -65)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4_4fuuu")
+
+[node name="Left Hand" type="Sprite2D" parent="Player" unique_id=372525483]
+position = Vector2(-65, -65)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4_4fuuu")
+
+[node name="UI" type="MarginContainer" parent="." unique_id=2081766297]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -44,7 +69,7 @@ theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="VolumeBar" type="ProgressBar" parent="MarginContainer" unique_id=1915422731]
+[node name="VolumeBar" type="ProgressBar" parent="UI" unique_id=1915422731]
 custom_minimum_size = Vector2(200, 25)
 layout_mode = 2
 size_flags_horizontal = 8
@@ -52,7 +77,7 @@ step = 0.0
 script = ExtResource("1_vasa2")
 rage_volume_threshold = 1.0
 
-[node name="Label" type="Label" parent="MarginContainer/VolumeBar" unique_id=44594246]
+[node name="Label" type="Label" parent="UI/VolumeBar" unique_id=44594246]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -65,7 +90,7 @@ grow_vertical = 2
 text = "Volume"
 vertical_alignment = 1
 
-[node name="RageBar" type="ProgressBar" parent="MarginContainer" unique_id=560290366]
+[node name="RageBar" type="ProgressBar" parent="UI" unique_id=560290366]
 custom_minimum_size = Vector2(400, 30)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -73,7 +98,7 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_vasa2")
 max_value = 20.0
 step = 0.0
 
-[node name="Label" type="Label" parent="MarginContainer/RageBar" unique_id=1014733870]
+[node name="Label" type="Label" parent="UI/RageBar" unique_id=1014733870]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -86,13 +111,13 @@ grow_vertical = 2
 text = "Rage"
 vertical_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1274076634]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI" unique_id=1274076634]
 layout_mode = 2
 offset_transform_position = Vector2(0, -20)
 theme_override_constants/separation = 25
 alignment = 2
 
-[node name="HealthBar" type="ProgressBar" parent="MarginContainer/VBoxContainer" unique_id=285175743]
+[node name="HealthBar" type="ProgressBar" parent="UI/VBoxContainer" unique_id=285175743]
 custom_minimum_size = Vector2(300, 20)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -101,7 +126,7 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_oa53l")
 step = 0.0
 value = 100.0
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HealthBar" unique_id=338606711]
+[node name="Label" type="Label" parent="UI/VBoxContainer/HealthBar" unique_id=338606711]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -114,7 +139,7 @@ grow_vertical = 2
 text = "Health"
 vertical_alignment = 1
 
-[node name="StaminaBar" type="ProgressBar" parent="MarginContainer/VBoxContainer" unique_id=1479319584]
+[node name="StaminaBar" type="ProgressBar" parent="UI/VBoxContainer" unique_id=1479319584]
 custom_minimum_size = Vector2(300, 20)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -124,7 +149,7 @@ max_value = 12.0
 step = 0.0
 script = ExtResource("2_h7iqs")
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/StaminaBar" unique_id=715277423]
+[node name="Label" type="Label" parent="UI/VBoxContainer/StaminaBar" unique_id=715277423]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -142,4 +167,4 @@ stream = SubResource("AudioStreamMicrophone_3tyr6")
 autoplay = true
 bus = &"Record"
 script = ExtResource("1_l1rk1")
-volume_bar = NodePath("../MarginContainer/VolumeBar")
+volume_bar = NodePath("../UI/VolumeBar")
