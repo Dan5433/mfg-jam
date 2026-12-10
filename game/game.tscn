@@ -3,8 +3,22 @@
 [ext_resource type="Script" uid="uid://3duxg57kgfmm" path="res://scripts/volume_bar_stream.gd" id="1_l1rk1"]
 [ext_resource type="Script" uid="uid://dvg82kpqrmqnq" path="res://game/volume_bar.gd" id="1_vasa2"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oa53l"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vasa2"]
 bg_color = Color(0.73333335, 0.039215688, 0.11764706, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oa53l"]
+bg_color = Color(0.17280002, 0.72, 0.22751996, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h7iqs"]
+bg_color = Color(0.08030001, 0.42680663, 0.73, 1)
 corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
@@ -53,9 +67,10 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(300, 25)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_styles/fill = SubResource("StyleBoxFlat_oa53l")
-max_value = 25.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_vasa2")
+max_value = 20.0
 step = 0.0
+value = 20.0
 
 [node name="Label" type="Label" parent="MarginContainer/RageBar" unique_id=1014733870]
 layout_mode = 1
@@ -68,6 +83,55 @@ offset_right = 45.0
 offset_bottom = 11.5
 grow_vertical = 2
 text = "Rage"
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1274076634]
+layout_mode = 2
+theme_override_constants/separation = 25
+alignment = 2
+
+[node name="HealthBar" type="ProgressBar" parent="MarginContainer/VBoxContainer" unique_id=285175743]
+custom_minimum_size = Vector2(300, 25)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_styles/fill = SubResource("StyleBoxFlat_oa53l")
+step = 0.0
+value = 100.0
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HealthBar" unique_id=338606711]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = -11.5
+offset_right = 45.0
+offset_bottom = 11.5
+grow_vertical = 2
+text = "Health"
+vertical_alignment = 1
+
+[node name="StaminaBar" type="ProgressBar" parent="MarginContainer/VBoxContainer" unique_id=1479319584]
+custom_minimum_size = Vector2(300, 25)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_styles/fill = SubResource("StyleBoxFlat_h7iqs")
+step = 0.0
+value = 100.0
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/StaminaBar" unique_id=715277423]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = -11.5
+offset_right = 45.0
+offset_bottom = 11.5
+grow_vertical = 2
+text = "Stamina"
 vertical_alignment = 1
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1542331417 node_paths=PackedStringArray("volume_bar")]
