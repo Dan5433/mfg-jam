@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dvg82kpqrmqnq" path="res://game/volume_bar.gd" id="1_vasa2"]
 [ext_resource type="Script" uid="uid://b3dbw6bjtyb6c" path="res://game/stamina_bar.gd" id="2_h7iqs"]
 [ext_resource type="Texture2D" uid="uid://68hlwvfckl48" path="res://sprites/circle.png" id="4_4fuuu"]
+[ext_resource type="Script" uid="uid://bjpy14lpp3k24" path="res://game/rage_bar.gd" id="4_dakft"]
 [ext_resource type="Script" uid="uid://kt4vxmhjap7q" path="res://game/player.gd" id="4_dxrkv"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3tyr6"]
@@ -39,17 +40,14 @@ position = Vector2(640, 360)
 script = ExtResource("4_dxrkv")
 
 [node name="Body" type="Sprite2D" parent="Player" unique_id=1229773663]
-modulate = Color(0.2425, 0.3152501, 0.97, 1)
 texture = ExtResource("4_4fuuu")
 
-[node name="Right Hand" type="Sprite2D" parent="Player" unique_id=1031963895]
-modulate = Color(0.19667894, 0.45559293, 1, 1)
+[node name="RightHand" type="Sprite2D" parent="Player" unique_id=1031963895]
 position = Vector2(65, -65)
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("4_4fuuu")
 
-[node name="Left Hand" type="Sprite2D" parent="Player" unique_id=372525483]
-modulate = Color(0.19667894, 0.45559293, 1, 1)
+[node name="LeftHand" type="Sprite2D" parent="Player" unique_id=372525483]
 position = Vector2(-65, -65)
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("4_4fuuu")
@@ -102,6 +100,9 @@ size_flags_horizontal = 4
 theme_override_styles/fill = SubResource("StyleBoxFlat_vasa2")
 max_value = 20.0
 step = 0.0
+script = ExtResource("4_dakft")
+raging_player_color = Color(0.83, 0.23239997, 0.30212006, 1)
+hands_color_fraction = 0.8
 
 [node name="Label" type="Label" parent="HUD/Margin/RageBar" unique_id=1014733870]
 layout_mode = 1
