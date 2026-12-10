@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b7oa1mnuglxx"]
 
-[ext_resource type="Script" uid="uid://3duxg57kgfmm" path="res://audio_stream_player.gd" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://3duxg57kgfmm" path="res://scripts/volume_bar_stream.gd" id="1_oa53l"]
 
 [sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_3tyr6"]
 
@@ -32,8 +32,9 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 step = 0.0
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1542331417]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1542331417 node_paths=PackedStringArray("volume_bar")]
 stream = SubResource("AudioStreamMicrophone_3tyr6")
 autoplay = true
 bus = &"Record"
-script = ExtResource("1_80nbo")
+script = ExtResource("1_oa53l")
+volume_bar = NodePath("../MarginContainer/VBox/ProgressBar")
