@@ -1,9 +1,14 @@
 [gd_scene format=3 uid="uid://btc8v8t75tly8"]
 
 [ext_resource type="Script" uid="uid://3duxg57kgfmm" path="res://scripts/volume_bar_stream.gd" id="1_l1rk1"]
+[ext_resource type="Script" uid="uid://dvg82kpqrmqnq" path="res://game/volume_bar.gd" id="1_vasa2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oa53l"]
 bg_color = Color(0.73333335, 0.039215688, 0.11764706, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
 [sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_3tyr6"]
 
@@ -29,6 +34,7 @@ custom_minimum_size = Vector2(300, 25)
 layout_mode = 2
 size_flags_horizontal = 8
 step = 0.0
+script = ExtResource("1_vasa2")
 
 [node name="Label" type="Label" parent="MarginContainer/VolumeBar" unique_id=44594246]
 layout_mode = 1
@@ -48,6 +54,7 @@ custom_minimum_size = Vector2(300, 25)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_styles/fill = SubResource("StyleBoxFlat_oa53l")
+max_value = 25.0
 step = 0.0
 
 [node name="Label" type="Label" parent="MarginContainer/RageBar" unique_id=1014733870]
