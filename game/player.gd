@@ -1,7 +1,10 @@
 extends CharacterBody2D
 
 
-@export var speed = 300.0
+@onready var stamina_bar: ProgressBar = $"../UI/VBoxContainer/StaminaBar"
+
+@export var speed := 300.0
+@export var sprint_multiplier := 1.3
 
 
 func _physics_process(delta: float) -> void:
@@ -10,13 +13,13 @@ func _physics_process(delta: float) -> void:
 	
 	var input = Vector2(horizontal_input,vertical_input).normalized()
 	if horizontal_input:
-		velocity.x = input.x * speed
+		velocity.x = input.x * speed * sprint_multiplier if stamina_bar.sprinting else input.x * speed
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed)
 		
 		
 	if vertical_input:
-		velocity.y = input.y * speed
+		velocity.y = input.y * speed * sprint_multiplier if stamina_bar.sprinting else input.y * speed
 	else:
 		velocity.y = move_toward(velocity.y, 0, speed)
 

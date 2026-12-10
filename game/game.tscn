@@ -42,14 +42,17 @@ script = ExtResource("4_dxrkv")
 shape = SubResource("CircleShape2D_3tyr6")
 
 [node name="Body" type="Sprite2D" parent="Player" unique_id=1229773663]
+modulate = Color(0.2425, 0.3152501, 0.97, 1)
 texture = ExtResource("4_4fuuu")
 
 [node name="Right Hand" type="Sprite2D" parent="Player" unique_id=1031963895]
+modulate = Color(0.19667894, 0.45559293, 1, 1)
 position = Vector2(65, -65)
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("4_4fuuu")
 
 [node name="Left Hand" type="Sprite2D" parent="Player" unique_id=372525483]
+modulate = Color(0.19667894, 0.45559293, 1, 1)
 position = Vector2(-65, -65)
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("4_4fuuu")
