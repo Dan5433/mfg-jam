@@ -38,9 +38,6 @@ corner_radius_bottom_left = 6
 position = Vector2(640, 360)
 script = ExtResource("4_dxrkv")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=154879196]
-shape = SubResource("CircleShape2D_3tyr6")
-
 [node name="Body" type="Sprite2D" parent="Player" unique_id=1229773663]
 modulate = Color(0.2425, 0.3152501, 0.97, 1)
 texture = ExtResource("4_4fuuu")
@@ -57,12 +54,17 @@ position = Vector2(-65, -65)
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("4_4fuuu")
 
-[node name="UI" type="MarginContainer" parent="." unique_id=2081766297]
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1384607017]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=154879196]
+shape = SubResource("CircleShape2D_3tyr6")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=977255448]
+
+[node name="Margin" type="MarginContainer" parent="HUD" unique_id=2081766297]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 1280.0
-offset_bottom = 720.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
@@ -72,7 +74,7 @@ theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="VolumeBar" type="ProgressBar" parent="UI" unique_id=1915422731]
+[node name="VolumeBar" type="ProgressBar" parent="HUD/Margin" unique_id=1915422731]
 custom_minimum_size = Vector2(200, 25)
 layout_mode = 2
 size_flags_horizontal = 8
@@ -80,7 +82,7 @@ step = 0.0
 script = ExtResource("1_vasa2")
 rage_volume_threshold = 1.0
 
-[node name="Label" type="Label" parent="UI/VolumeBar" unique_id=44594246]
+[node name="Label" type="Label" parent="HUD/Margin/VolumeBar" unique_id=44594246]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -93,7 +95,7 @@ grow_vertical = 2
 text = "Volume"
 vertical_alignment = 1
 
-[node name="RageBar" type="ProgressBar" parent="UI" unique_id=560290366]
+[node name="RageBar" type="ProgressBar" parent="HUD/Margin" unique_id=560290366]
 custom_minimum_size = Vector2(400, 30)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -101,7 +103,7 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_vasa2")
 max_value = 20.0
 step = 0.0
 
-[node name="Label" type="Label" parent="UI/RageBar" unique_id=1014733870]
+[node name="Label" type="Label" parent="HUD/Margin/RageBar" unique_id=1014733870]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -114,13 +116,13 @@ grow_vertical = 2
 text = "Rage"
 vertical_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI" unique_id=1274076634]
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/Margin" unique_id=1274076634]
 layout_mode = 2
 offset_transform_position = Vector2(0, -20)
 theme_override_constants/separation = 25
 alignment = 2
 
-[node name="HealthBar" type="ProgressBar" parent="UI/VBoxContainer" unique_id=285175743]
+[node name="HealthBar" type="ProgressBar" parent="HUD/Margin/VBoxContainer" unique_id=285175743]
 custom_minimum_size = Vector2(300, 20)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -129,7 +131,7 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_oa53l")
 step = 0.0
 value = 100.0
 
-[node name="Label" type="Label" parent="UI/VBoxContainer/HealthBar" unique_id=338606711]
+[node name="Label" type="Label" parent="HUD/Margin/VBoxContainer/HealthBar" unique_id=338606711]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -142,7 +144,7 @@ grow_vertical = 2
 text = "Health"
 vertical_alignment = 1
 
-[node name="StaminaBar" type="ProgressBar" parent="UI/VBoxContainer" unique_id=1479319584]
+[node name="StaminaBar" type="ProgressBar" parent="HUD/Margin/VBoxContainer" unique_id=1479319584]
 custom_minimum_size = Vector2(300, 20)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -152,7 +154,7 @@ max_value = 12.0
 step = 0.0
 script = ExtResource("2_h7iqs")
 
-[node name="Label" type="Label" parent="UI/VBoxContainer/StaminaBar" unique_id=715277423]
+[node name="Label" type="Label" parent="HUD/Margin/VBoxContainer/StaminaBar" unique_id=715277423]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -170,4 +172,4 @@ stream = SubResource("AudioStreamMicrophone_3tyr6")
 autoplay = true
 bus = &"Record"
 script = ExtResource("1_l1rk1")
-volume_bar = NodePath("../UI/VolumeBar")
+volume_bar = NodePath("../HUD/Margin/VolumeBar")
