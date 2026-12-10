@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bxobe117xbl5s"]
+
+[ext_resource type="Script" uid="uid://clph8ua37bbks" path="res://enemy/enemy.gd" id="1_ofsxj"]
+[ext_resource type="Texture2D" uid="uid://68hlwvfckl48" path="res://sprites/circle.png" id="2_ppra6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3tyr6"]
+radius = 60.0
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1074564221]
+script = ExtResource("1_ofsxj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1796680051]
+shape = SubResource("CircleShape2D_3tyr6")
+
+[node name="Body" type="Sprite2D" parent="." unique_id=835581073]
+modulate = Color(0.31562474, 0.58, 0.14665517, 1)
+texture = ExtResource("2_ppra6")
+
+[node name="LeftHand" type="Sprite2D" parent="." unique_id=371229798]
+modulate = Color(0.44992542, 0.70196074, 0.20836413, 1)
+position = Vector2(-60, -65)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_ppra6")
+
+[node name="RightHand" type="Sprite2D" parent="." unique_id=1933413310]
+modulate = Color(0.44992542, 0.70196074, 0.20836413, 1)
+position = Vector2(60, -65)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_ppra6")

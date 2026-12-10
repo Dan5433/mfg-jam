@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://68hlwvfckl48" path="res://sprites/circle.png" id="4_4fuuu"]
 [ext_resource type="Script" uid="uid://bjpy14lpp3k24" path="res://game/rage_bar.gd" id="4_dakft"]
 [ext_resource type="Script" uid="uid://kt4vxmhjap7q" path="res://game/player.gd" id="4_dxrkv"]
+[ext_resource type="PackedScene" uid="uid://bxobe117xbl5s" path="res://enemy/enemy.tscn" id="7_u5opy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3tyr6"]
 radius = 50.0
@@ -35,27 +36,31 @@ corner_radius_bottom_left = 6
 
 [node name="Node2D" type="Node2D" unique_id=659922466]
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=37935650]
+[node name="Player" type="CharacterBody2D" parent="." unique_id=37935650 groups=["player"]]
 position = Vector2(640, 360)
+motion_mode = 1
 script = ExtResource("4_dxrkv")
 
 [node name="Body" type="Sprite2D" parent="Player" unique_id=1229773663]
 texture = ExtResource("4_4fuuu")
 
-[node name="RightHand" type="Sprite2D" parent="Player" unique_id=1031963895]
-position = Vector2(65, -65)
-scale = Vector2(0.4, 0.4)
-texture = ExtResource("4_4fuuu")
-
 [node name="LeftHand" type="Sprite2D" parent="Player" unique_id=372525483]
-position = Vector2(-65, -65)
-scale = Vector2(0.4, 0.4)
+z_index = 100
+position = Vector2(60, -65)
+scale = Vector2(0.39999998, 0.39999998)
 texture = ExtResource("4_4fuuu")
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1384607017]
+[node name="RightHand" type="Sprite2D" parent="Player" unique_id=1031963895]
+z_index = 100
+position = Vector2(-60, -65)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4_4fuuu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=154879196]
 shape = SubResource("CircleShape2D_3tyr6")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1384607017]
+zoom = Vector2(0.7, 0.7)
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=977255448]
 
@@ -78,7 +83,7 @@ layout_mode = 2
 size_flags_horizontal = 8
 step = 0.0
 script = ExtResource("1_vasa2")
-rage_volume_threshold = 1.0
+rage_volume_threshold = 10.0
 
 [node name="Label" type="Label" parent="HUD/Margin/VolumeBar" unique_id=44594246]
 layout_mode = 1
@@ -174,3 +179,29 @@ autoplay = true
 bus = &"Record"
 script = ExtResource("1_l1rk1")
 volume_bar = NodePath("../HUD/Margin/VolumeBar")
+
+[node name="Enemy" parent="." unique_id=1074564221 instance=ExtResource("7_u5opy")]
+
+[node name="Enemy2" parent="." unique_id=1196642758 instance=ExtResource("7_u5opy")]
+position = Vector2(243, 1219)
+
+[node name="Enemy3" parent="." unique_id=187548120 instance=ExtResource("7_u5opy")]
+position = Vector2(1994, 908)
+
+[node name="Enemy4" parent="." unique_id=2143154365 instance=ExtResource("7_u5opy")]
+position = Vector2(1838, 38)
+
+[node name="Enemy5" parent="." unique_id=990991693 instance=ExtResource("7_u5opy")]
+position = Vector2(-1208, 1249)
+
+[node name="Enemy6" parent="." unique_id=645159514 instance=ExtResource("7_u5opy")]
+position = Vector2(-794, -460)
+
+[node name="Enemy7" parent="." unique_id=2117054617 instance=ExtResource("7_u5opy")]
+position = Vector2(903, -737)
+
+[node name="Enemy8" parent="." unique_id=1958076007 instance=ExtResource("7_u5opy")]
+position = Vector2(2737, 258)
+
+[node name="Enemy9" parent="." unique_id=586141755 instance=ExtResource("7_u5opy")]
+position = Vector2(2737, 258)
