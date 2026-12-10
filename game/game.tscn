@@ -8,6 +8,9 @@
 [ext_resource type="Script" uid="uid://kt4vxmhjap7q" path="res://game/player.gd" id="4_dxrkv"]
 [ext_resource type="PackedScene" uid="uid://bxobe117xbl5s" path="res://enemy/enemy.tscn" id="7_u5opy"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_gt8fi"]
+radius = 1000.0
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_3tyr6"]
 radius = 50.0
 
@@ -41,6 +44,12 @@ position = Vector2(640, 360)
 motion_mode = 1
 script = ExtResource("4_dxrkv")
 dash_velocity = 4000.0
+
+[node name="EnemyArea" type="Area2D" parent="Player" unique_id=1852606542]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/EnemyArea" unique_id=1949616349]
+shape = SubResource("CircleShape2D_gt8fi")
 
 [node name="Body" type="Sprite2D" parent="Player" unique_id=1229773663]
 texture = ExtResource("4_4fuuu")
@@ -104,7 +113,7 @@ custom_minimum_size = Vector2(400, 30)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_styles/fill = SubResource("StyleBoxFlat_vasa2")
-max_value = 20.0
+max_value = 30.0
 step = 0.0
 script = ExtResource("4_dakft")
 raging_player_color = Color(0.83, 0.23239997, 0.30212006, 1)
@@ -182,30 +191,34 @@ bus = &"Record"
 script = ExtResource("1_l1rk1")
 volume_bar = NodePath("../HUD/Margin/VolumeBar")
 
-[node name="Enemy" parent="." unique_id=1074564221 instance=ExtResource("7_u5opy")]
+[node name="Enemies" type="Node2D" parent="." unique_id=1878597114]
 
-[node name="Enemy2" parent="." unique_id=1196642758 instance=ExtResource("7_u5opy")]
+[node name="Enemy" parent="Enemies" unique_id=1074564221 instance=ExtResource("7_u5opy")]
+
+[node name="Enemy2" parent="Enemies" unique_id=1196642758 instance=ExtResource("7_u5opy")]
 position = Vector2(243, 1219)
 
-[node name="Enemy3" parent="." unique_id=187548120 instance=ExtResource("7_u5opy")]
+[node name="Enemy3" parent="Enemies" unique_id=187548120 instance=ExtResource("7_u5opy")]
 position = Vector2(1994, 908)
 
-[node name="Enemy4" parent="." unique_id=2143154365 instance=ExtResource("7_u5opy")]
+[node name="Enemy4" parent="Enemies" unique_id=2143154365 instance=ExtResource("7_u5opy")]
 position = Vector2(1838, 38)
 
-[node name="Enemy5" parent="." unique_id=990991693 instance=ExtResource("7_u5opy")]
+[node name="Enemy5" parent="Enemies" unique_id=990991693 instance=ExtResource("7_u5opy")]
 position = Vector2(-1208, 1249)
 
-[node name="Enemy6" parent="." unique_id=645159514 instance=ExtResource("7_u5opy")]
+[node name="Enemy6" parent="Enemies" unique_id=645159514 instance=ExtResource("7_u5opy")]
 position = Vector2(-794, -460)
 
-[node name="Enemy7" parent="." unique_id=2117054617 instance=ExtResource("7_u5opy")]
+[node name="Enemy7" parent="Enemies" unique_id=2117054617 instance=ExtResource("7_u5opy")]
 position = Vector2(903, -737)
 
-[node name="Enemy8" parent="." unique_id=1958076007 instance=ExtResource("7_u5opy")]
+[node name="Enemy8" parent="Enemies" unique_id=1958076007 instance=ExtResource("7_u5opy")]
 position = Vector2(2737, 258)
 
-[node name="Enemy9" parent="." unique_id=586141755 instance=ExtResource("7_u5opy")]
+[node name="Enemy9" parent="Enemies" unique_id=586141755 instance=ExtResource("7_u5opy")]
 position = Vector2(2737, 258)
 
+[connection signal="body_entered" from="Player/EnemyArea" to="HUD/Margin/VolumeBar" method="_on_enemy_area_body_entered"]
+[connection signal="body_exited" from="Player/EnemyArea" to="HUD/Margin/VolumeBar" method="_on_enemy_area_body_exited"]
 [connection signal="dash" from="HUD/Margin/VBoxContainer/StaminaBar" to="Player" method="_on_stamina_bar_dash"]

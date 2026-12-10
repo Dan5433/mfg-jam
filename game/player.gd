@@ -10,19 +10,20 @@ extends CharacterBody2D
 
 func _physics_process(delta: float) -> void:
 	var input = Input.get_vector("left", "right","up", "down")
-	var speed = calculate_speed()
+	var calculated_speed = calculate_speed()
 	
-	if input.x and abs(velocity.x) <= speed:
-		velocity.x = input.x * calculate_speed()
+	if input.x and abs(velocity.x) <= calculated_speed:
+		velocity.x = input.x * calculated_speed
 	else:
-		velocity.x = move_toward(velocity.x, 0, speed)
+		velocity.x = move_toward(velocity.x, 0, calculated_speed)
 		
 	if input.y:
-		velocity.y = input.y * calculate_speed()
+		velocity.y = input.y * calculated_speed
 	else:
-		velocity.y = move_toward(velocity.y, 0, speed)
+		velocity.y = move_toward(velocity.y, 0, calculated_speed)
 
 	move_and_slide()
+
 
 func _process(delta: float) -> void:
 	look_at(get_global_mouse_position())
@@ -31,6 +32,7 @@ func _process(delta: float) -> void:
 
 func _on_stamina_bar_dash(direction: int) -> void:
 	velocity.x += dash_velocity * direction
+
 
 func calculate_speed() -> float:
 	return speed * sprint_multiplier if stamina_bar.sprinting else speed
