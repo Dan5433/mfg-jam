@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 
-@onready var stamina_bar: ProgressBar = $"../HUD/Margin/VBoxContainer/StaminaBar"
+@onready var stamina_bar: ProgressBar = $"../HUD/Margin/BottomVBox/StaminaBar"
 
 @export var speed := 300.0
 @export var sprint_multiplier := 1.3
@@ -9,7 +9,7 @@ extends CharacterBody2D
 
 
 func _physics_process(delta: float) -> void:
-	var input = Input.get_vector("left", "right","up", "down")
+	var input = Input.get_vector("left", "right", "up", "down")
 	var calculated_speed = calculate_speed()
 	
 	if input.x and abs(velocity.x) <= calculated_speed:

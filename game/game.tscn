@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://bjpy14lpp3k24" path="res://game/rage_bar.gd" id="4_dakft"]
 [ext_resource type="Script" uid="uid://kt4vxmhjap7q" path="res://game/player.gd" id="4_dxrkv"]
 [ext_resource type="PackedScene" uid="uid://bxobe117xbl5s" path="res://enemy/enemy.tscn" id="7_u5opy"]
+[ext_resource type="Script" uid="uid://bacwne2ag8up6" path="res://enemy/enemy_manager.gd" id="8_l8g03"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gt8fi"]
 radius = 1000.0
@@ -87,26 +88,18 @@ theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="VolumeBar" type="ProgressBar" parent="HUD/Margin" unique_id=1915422731]
-custom_minimum_size = Vector2(200, 25)
+[node name="TopLeftVBox" type="VBoxContainer" parent="HUD/Margin" unique_id=1395608440]
 layout_mode = 2
-size_flags_horizontal = 8
-step = 0.0
-script = ExtResource("1_vasa2")
-rage_volume_threshold = 10.0
 
-[node name="Label" type="Label" parent="HUD/Margin/VolumeBar" unique_id=44594246]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 5.0
-offset_top = -11.5
-offset_right = 45.0
-offset_bottom = 11.5
-grow_vertical = 2
-text = "Volume"
-vertical_alignment = 1
+[node name="Wave" type="Label" parent="HUD/Margin/TopLeftVBox" unique_id=897385967]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Wave: 0"
+
+[node name="EnemiesLeft" type="Label" parent="HUD/Margin/TopLeftVBox" unique_id=2092766040]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Enemies Left: 0"
 
 [node name="RageBar" type="ProgressBar" parent="HUD/Margin" unique_id=560290366]
 custom_minimum_size = Vector2(400, 30)
@@ -132,13 +125,34 @@ grow_vertical = 2
 text = "Rage"
 vertical_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HUD/Margin" unique_id=1274076634]
+[node name="VolumeBar" type="ProgressBar" parent="HUD/Margin" unique_id=1915422731]
+custom_minimum_size = Vector2(200, 25)
+layout_mode = 2
+size_flags_horizontal = 8
+step = 0.0
+script = ExtResource("1_vasa2")
+rage_volume_threshold = 10.0
+
+[node name="Label" type="Label" parent="HUD/Margin/VolumeBar" unique_id=44594246]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = -11.5
+offset_right = 45.0
+offset_bottom = 11.5
+grow_vertical = 2
+text = "Volume"
+vertical_alignment = 1
+
+[node name="BottomVBox" type="VBoxContainer" parent="HUD/Margin" unique_id=1274076634]
 layout_mode = 2
 offset_transform_position = Vector2(0, -20)
 theme_override_constants/separation = 25
 alignment = 2
 
-[node name="HealthBar" type="ProgressBar" parent="HUD/Margin/VBoxContainer" unique_id=285175743]
+[node name="HealthBar" type="ProgressBar" parent="HUD/Margin/BottomVBox" unique_id=285175743]
 custom_minimum_size = Vector2(300, 20)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -147,7 +161,7 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_oa53l")
 step = 0.0
 value = 100.0
 
-[node name="Label" type="Label" parent="HUD/Margin/VBoxContainer/HealthBar" unique_id=338606711]
+[node name="Label" type="Label" parent="HUD/Margin/BottomVBox/HealthBar" unique_id=338606711]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -160,7 +174,7 @@ grow_vertical = 2
 text = "Health"
 vertical_alignment = 1
 
-[node name="StaminaBar" type="ProgressBar" parent="HUD/Margin/VBoxContainer" unique_id=1479319584]
+[node name="StaminaBar" type="ProgressBar" parent="HUD/Margin/BottomVBox" unique_id=1479319584]
 custom_minimum_size = Vector2(300, 20)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -171,7 +185,7 @@ step = 0.0
 script = ExtResource("2_h7iqs")
 dash_stamina_drain = 3.0
 
-[node name="Label" type="Label" parent="HUD/Margin/VBoxContainer/StaminaBar" unique_id=715277423]
+[node name="Label" type="Label" parent="HUD/Margin/BottomVBox/StaminaBar" unique_id=715277423]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -191,34 +205,11 @@ bus = &"Record"
 script = ExtResource("1_l1rk1")
 volume_bar = NodePath("../HUD/Margin/VolumeBar")
 
-[node name="Enemies" type="Node2D" parent="." unique_id=1878597114]
-
-[node name="Enemy" parent="Enemies" unique_id=1074564221 instance=ExtResource("7_u5opy")]
-
-[node name="Enemy2" parent="Enemies" unique_id=1196642758 instance=ExtResource("7_u5opy")]
-position = Vector2(243, 1219)
-
-[node name="Enemy3" parent="Enemies" unique_id=187548120 instance=ExtResource("7_u5opy")]
-position = Vector2(1994, 908)
-
-[node name="Enemy4" parent="Enemies" unique_id=2143154365 instance=ExtResource("7_u5opy")]
-position = Vector2(1838, 38)
-
-[node name="Enemy5" parent="Enemies" unique_id=990991693 instance=ExtResource("7_u5opy")]
-position = Vector2(-1208, 1249)
-
-[node name="Enemy6" parent="Enemies" unique_id=645159514 instance=ExtResource("7_u5opy")]
-position = Vector2(-794, -460)
-
-[node name="Enemy7" parent="Enemies" unique_id=2117054617 instance=ExtResource("7_u5opy")]
-position = Vector2(903, -737)
-
-[node name="Enemy8" parent="Enemies" unique_id=1958076007 instance=ExtResource("7_u5opy")]
-position = Vector2(2737, 258)
-
-[node name="Enemy9" parent="Enemies" unique_id=586141755 instance=ExtResource("7_u5opy")]
-position = Vector2(2737, 258)
+[node name="Enemy Manager" type="Node2D" parent="." unique_id=1878597114]
+script = ExtResource("8_l8g03")
+enemy = ExtResource("7_u5opy")
+spawn_range = Vector2(1000, 1500)
 
 [connection signal="body_entered" from="Player/EnemyArea" to="HUD/Margin/VolumeBar" method="_on_enemy_area_body_entered"]
 [connection signal="body_exited" from="Player/EnemyArea" to="HUD/Margin/VolumeBar" method="_on_enemy_area_body_exited"]
-[connection signal="dash" from="HUD/Margin/VBoxContainer/StaminaBar" to="Player" method="_on_stamina_bar_dash"]
+[connection signal="dash" from="HUD/Margin/BottomVBox/StaminaBar" to="Player" method="_on_stamina_bar_dash"]
