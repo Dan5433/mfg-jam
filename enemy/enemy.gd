@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 
 @export var speed := 200.0
+@export var stand_still_distance := 150.0
 var player: CharacterBody2D
 
 var health := 100.0
@@ -25,7 +26,8 @@ func _physics_process(delta: float) -> void:
 	var direction_to_player := player.global_position - global_position
 	velocity = direction_to_player.normalized() * speed
 	
-	if animation_player.is_playing():
+	var too_close := player.global_position.distance_squared_to(global_position) < pow(stand_still_distance, 2)
+	if too_close or animation_player.is_playing():
 		velocity = Vector2.ZERO
 	move_and_slide()
 	
