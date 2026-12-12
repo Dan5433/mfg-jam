@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://bxobe117xbl5s" path="res://enemy/enemy.tscn" id="7_u5opy"]
 [ext_resource type="Script" uid="uid://bacwne2ag8up6" path="res://enemy/enemy_manager.gd" id="8_l8g03"]
 [ext_resource type="Texture2D" uid="uid://lu1c0onjxnqj" path="res://sprites/square.png" id="9_l8g03"]
+[ext_resource type="Script" uid="uid://devnwblbxvuoo" path="res://game/safe_border_area.gd" id="10_j8tme"]
+[ext_resource type="Script" uid="uid://lrf5qd83fe4s" path="res://game/boundary_walls.gd" id="11_3vho3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vasa2"]
 bg_color = Color(0.73333335, 0.039215688, 0.11764706, 1)
@@ -32,6 +34,24 @@ corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
 [sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_3tyr6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3tyr6"]
+radius = 8665.774
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_qf6n1"]
+normal = Vector2(0, 1)
+distance = -5625.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_vsp63"]
+normal = Vector2(1, 0)
+distance = -5625.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_b686c"]
+distance = -5625.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_hb504"]
+normal = Vector2(-1, 0)
+distance = -5625.0
 
 [node name="Node2D" type="Node2D" unique_id=659922466]
 
@@ -175,6 +195,12 @@ script = ExtResource("8_l8g03")
 enemy = ExtResource("7_u5opy")
 spawn_range = Vector2(1000, 1500)
 
+[node name="SafeBorderArea" type="Area2D" parent="." unique_id=673618413]
+script = ExtResource("10_j8tme")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SafeBorderArea" unique_id=1762919565]
+shape = SubResource("CircleShape2D_3tyr6")
+
 [node name="Ground" type="Sprite2D" parent="." unique_id=1697230400]
 modulate = Color(0.037099995, 0.53, 0.29997998, 1)
 z_index = -100
@@ -183,5 +209,21 @@ texture = ExtResource("9_l8g03")
 region_enabled = true
 region_rect = Rect2(0, 0, 11250, 11250)
 
+[node name="BoundaryWalls" type="StaticBody2D" parent="." unique_id=453272516]
+script = ExtResource("11_3vho3")
+
+[node name="Top" type="CollisionShape2D" parent="BoundaryWalls" unique_id=110543465]
+shape = SubResource("WorldBoundaryShape2D_qf6n1")
+
+[node name="Right" type="CollisionShape2D" parent="BoundaryWalls" unique_id=2085214705]
+shape = SubResource("WorldBoundaryShape2D_vsp63")
+
+[node name="Bottom" type="CollisionShape2D" parent="BoundaryWalls" unique_id=40814307]
+shape = SubResource("WorldBoundaryShape2D_b686c")
+
+[node name="Left" type="CollisionShape2D" parent="BoundaryWalls" unique_id=235191720]
+shape = SubResource("WorldBoundaryShape2D_hb504")
+
 [connection signal="health_changed" from="Player" to="HUD/Margin/BottomVBox/HealthBar" method="_on_player_health_changed"]
 [connection signal="dash" from="HUD/Margin/BottomVBox/StaminaBar" to="Player" method="_on_stamina_bar_dash"]
+[connection signal="wave_advanced" from="Enemy Manager" to="SafeBorderArea" method="_on_enemy_manager_wave_advanced"]

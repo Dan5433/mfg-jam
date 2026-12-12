@@ -20,6 +20,16 @@ var attack_cooldown := 0.0
 var attacking_hand: Area2D
 var hit_enemies: Array[Node2D]
 
+@onready var ground: Sprite2D = $"../Ground"
+
+
+func _ready() -> void:
+	var camera := $Camera2D
+	camera.limit_left = ground.region_rect.size.x / -2.0
+	camera.limit_top = ground.region_rect.size.y / -2.0
+	camera.limit_right = ground.region_rect.size.x / 2.0
+	camera.limit_bottom = ground.region_rect.size.y / 2.0
+
 
 func _physics_process(delta: float) -> void:
 	var input = Input.get_vector("left", "right", "up", "down")

@@ -1,0 +1,198 @@
+[gd_scene format=3 uid="uid://btc8v8t75tly8"]
+
+[ext_resource type="Script" uid="uid://3duxg57kgfmm" path="res://scripts/volume_bar_stream.gd" id="1_l1rk1"]
+[ext_resource type="PackedScene" uid="uid://bbh75grtiqrs7" path="res://player/player.tscn" id="1_u5opy"]
+[ext_resource type="Script" uid="uid://dvg82kpqrmqnq" path="res://game/volume_bar.gd" id="1_vasa2"]
+[ext_resource type="Script" uid="uid://b3dbw6bjtyb6c" path="res://game/stamina_bar.gd" id="2_h7iqs"]
+[ext_resource type="Script" uid="uid://bjpy14lpp3k24" path="res://game/rage_bar.gd" id="4_dakft"]
+[ext_resource type="Script" uid="uid://bc6t28nyiqtw7" path="res://game/health_bar.gd" id="4_y36n6"]
+[ext_resource type="PackedScene" uid="uid://bxobe117xbl5s" path="res://enemy/enemy.tscn" id="7_u5opy"]
+[ext_resource type="Script" uid="uid://bacwne2ag8up6" path="res://enemy/enemy_manager.gd" id="8_l8g03"]
+[ext_resource type="Texture2D" uid="uid://lu1c0onjxnqj" path="res://sprites/square.png" id="9_l8g03"]
+[ext_resource type="Script" uid="uid://devnwblbxvuoo" path="res://game/safe_border_area.gd" id="10_j8tme"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vasa2"]
+bg_color = Color(0.73333335, 0.039215688, 0.11764706, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oa53l"]
+bg_color = Color(0.17280002, 0.72, 0.22751996, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h7iqs"]
+bg_color = Color(0.08030001, 0.42680663, 0.73, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_3tyr6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3tyr6"]
+radius = 5628.3374
+
+[node name="Node2D" type="Node2D" unique_id=659922466]
+
+[node name="Player" parent="." unique_id=899847079 instance=ExtResource("1_u5opy")]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=977255448]
+
+[node name="Margin" type="MarginContainer" parent="HUD" unique_id=2081766297]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="TopLeftVBox" type="VBoxContainer" parent="HUD/Margin" unique_id=1395608440]
+layout_mode = 2
+
+[node name="Wave" type="Label" parent="HUD/Margin/TopLeftVBox" unique_id=897385967]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Wave: 0"
+
+[node name="EnemiesLeft" type="Label" parent="HUD/Margin/TopLeftVBox" unique_id=2092766040]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Enemies Left: 0"
+
+[node name="RageBar" type="ProgressBar" parent="HUD/Margin" unique_id=560290366]
+custom_minimum_size = Vector2(400, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/fill = SubResource("StyleBoxFlat_vasa2")
+max_value = 30.0
+step = 0.0
+script = ExtResource("4_dakft")
+raging_player_color = Color(0.83, 0.23239997, 0.30212006, 1)
+hands_color_fraction = 0.8
+
+[node name="Label" type="Label" parent="HUD/Margin/RageBar" unique_id=1014733870]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = -11.5
+offset_right = 45.0
+offset_bottom = 11.5
+grow_vertical = 2
+text = "Rage"
+vertical_alignment = 1
+
+[node name="VolumeBar" type="ProgressBar" parent="HUD/Margin" unique_id=1915422731]
+custom_minimum_size = Vector2(200, 25)
+layout_mode = 2
+size_flags_horizontal = 8
+step = 0.0
+script = ExtResource("1_vasa2")
+rage_volume_threshold = 10.0
+
+[node name="Label" type="Label" parent="HUD/Margin/VolumeBar" unique_id=44594246]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = -11.5
+offset_right = 45.0
+offset_bottom = 11.5
+grow_vertical = 2
+text = "Volume"
+vertical_alignment = 1
+
+[node name="BottomVBox" type="VBoxContainer" parent="HUD/Margin" unique_id=1274076634]
+layout_mode = 2
+offset_transform_position = Vector2(0, -20)
+theme_override_constants/separation = 25
+alignment = 2
+
+[node name="HealthBar" type="ProgressBar" parent="HUD/Margin/BottomVBox" unique_id=285175743]
+custom_minimum_size = Vector2(300, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_styles/fill = SubResource("StyleBoxFlat_oa53l")
+step = 0.0
+value = 100.0
+script = ExtResource("4_y36n6")
+
+[node name="Label" type="Label" parent="HUD/Margin/BottomVBox/HealthBar" unique_id=338606711]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = -11.5
+offset_right = 45.0
+offset_bottom = 11.5
+grow_vertical = 2
+text = "Health"
+vertical_alignment = 1
+
+[node name="StaminaBar" type="ProgressBar" parent="HUD/Margin/BottomVBox" unique_id=1479319584]
+custom_minimum_size = Vector2(300, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_styles/fill = SubResource("StyleBoxFlat_h7iqs")
+max_value = 12.0
+step = 0.0
+script = ExtResource("2_h7iqs")
+dash_stamina_drain = 3.0
+
+[node name="Label" type="Label" parent="HUD/Margin/BottomVBox/StaminaBar" unique_id=715277423]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = -11.5
+offset_right = 45.0
+offset_bottom = 11.5
+grow_vertical = 2
+text = "Stamina"
+vertical_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1542331417 node_paths=PackedStringArray("volume_bar")]
+stream = SubResource("AudioStreamMicrophone_3tyr6")
+autoplay = true
+bus = &"Record"
+script = ExtResource("1_l1rk1")
+volume_bar = NodePath("../HUD/Margin/VolumeBar")
+
+[node name="Enemy Manager" type="Node2D" parent="." unique_id=1878597114]
+script = ExtResource("8_l8g03")
+enemy = ExtResource("7_u5opy")
+spawn_range = Vector2(1000, 1500)
+
+[node name="Ground" type="Sprite2D" parent="." unique_id=1697230400]
+modulate = Color(0.037099995, 0.53, 0.29997998, 1)
+z_index = -100
+texture_repeat = 2
+texture = ExtResource("9_l8g03")
+region_enabled = true
+region_rect = Rect2(0, 0, 11250, 11250)
+
+[node name="SafeBorderArea" type="Area2D" parent="." unique_id=673618413]
+script = ExtResource("10_j8tme")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SafeBorderArea" unique_id=1762919565]
+shape = SubResource("CircleShape2D_3tyr6")
+
+[connection signal="health_changed" from="Player" to="HUD/Margin/BottomVBox/HealthBar" method="_on_player_health_changed"]
+[connection signal="dash" from="HUD/Margin/BottomVBox/StaminaBar" to="Player" method="_on_stamina_bar_dash"]
+[connection signal="wave_advanced" from="Enemy Manager" to="SafeBorderArea" method="_on_enemy_manager_wave_advanced"]

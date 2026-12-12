@@ -1,12 +1,13 @@
 extends Node2D
 
+signal wave_advanced(wave: int)
 
 @export var enemy: PackedScene
 @export var base_enemy_amount := 5
 @export var base_spawn_cooldown := 5.0
 @export var spawn_range: Vector2
 
-var wave := 1
+var wave := 0
 var spawn_cooldown := 0.0
 var enemies_left_to_spawn := base_enemy_amount
 
@@ -20,8 +21,12 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	var enemies_left := get_child_count()
+	if enemies_left <= 0:
+		advance_wave()
+	
 	wave_label.text = "Wave: " + str(wave)
-	enemies_left_label.text = "Enemies Left: " + str(get_child_count())
+	enemies_left_label.text = "Enemies Left: " + str(enemies_left)
 	
 	if(spawn_cooldown <= 0 and enemies_left_to_spawn > 0):
 		spawn_enemy()
@@ -45,3 +50,8 @@ func spawn_enemy():
 	
 	enemies_left_to_spawn -= 1
 	spawn_cooldown = base_spawn_cooldown
+
+
+func advance_wave():
+	wave += 1
+	wave_advanced.emit(wave)
