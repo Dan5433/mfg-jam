@@ -28,8 +28,6 @@ func _process(delta: float) -> void:
 	else:
 		spawn_cooldown -= delta
 	
-	
-	
 
 func spawn_enemy():
 	var instance: CharacterBody2D = enemy.instantiate()

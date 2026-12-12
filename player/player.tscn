@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://bbh75grtiqrs7"]
+
+[ext_resource type="Script" uid="uid://kt4vxmhjap7q" path="res://player/player.gd" id="1_rkbax"]
+[ext_resource type="Texture2D" uid="uid://68hlwvfckl48" path="res://sprites/circle.png" id="2_g1dw6"]
+
+[sub_resource type="Animation" id="Animation_l8g03"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Player/LeftHand:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-60, -65)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Player:attacking")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_y36n6"]
+resource_name = "punch_left"
+length = 0.25
+step = 0.0167
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Player/LeftHand:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.001, 0.05, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-60, -65), Vector2(-60, -85), Vector2(-60, -65)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Player:attacking")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.15),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_j8tme"]
+resource_name = "punch_right"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Player/RightHand:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.001, 0.05, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(60, -65), Vector2(60, -85), Vector2(60, -65)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Player:attacking")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.15),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_l8g03"]
+_data = {
+&"RESET": SubResource("Animation_l8g03"),
+&"punch_left": SubResource("Animation_y36n6"),
+&"punch_right": SubResource("Animation_j8tme")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_u8jgr"]
+radius = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3tyr6"]
+radius = 50.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gt8fi"]
+radius = 1000.0
+
+[node name="Player" type="CharacterBody2D" unique_id=899847079 groups=["player"]]
+motion_mode = 1
+script = ExtResource("1_rkbax")
+dash_velocity = 4000.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1110567149]
+root_node = NodePath("../..")
+callback_mode_process = 0
+libraries/ = SubResource("AnimationLibrary_l8g03")
+
+[node name="Body" type="Sprite2D" parent="." unique_id=1208837219]
+texture = ExtResource("2_g1dw6")
+
+[node name="LeftHand" type="StaticBody2D" parent="." unique_id=857775026]
+position = Vector2(-60, -65)
+
+[node name="Sprite2D" type="Sprite2D" parent="LeftHand" unique_id=1475024551]
+z_index = 100
+scale = Vector2(0.39999998, 0.39999998)
+texture = ExtResource("2_g1dw6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftHand" unique_id=1438608987]
+shape = SubResource("CircleShape2D_u8jgr")
+
+[node name="RightHand" type="StaticBody2D" parent="." unique_id=2079334380]
+position = Vector2(60, -65)
+
+[node name="Sprite2D" type="Sprite2D" parent="RightHand" unique_id=1784540108]
+z_index = 100
+scale = Vector2(0.39999998, 0.39999998)
+texture = ExtResource("2_g1dw6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightHand" unique_id=1790926754]
+shape = SubResource("CircleShape2D_u8jgr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=49858448]
+shape = SubResource("CircleShape2D_3tyr6")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=960915948]
+zoom = Vector2(0.7, 0.7)
+
+[node name="EnemyArea" type="Area2D" parent="." unique_id=1620118928]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyArea" unique_id=854009109]
+shape = SubResource("CircleShape2D_gt8fi")

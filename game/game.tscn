@@ -1,19 +1,12 @@
 [gd_scene format=3 uid="uid://btc8v8t75tly8"]
 
 [ext_resource type="Script" uid="uid://3duxg57kgfmm" path="res://scripts/volume_bar_stream.gd" id="1_l1rk1"]
+[ext_resource type="PackedScene" uid="uid://bbh75grtiqrs7" path="res://player/player.tscn" id="1_u5opy"]
 [ext_resource type="Script" uid="uid://dvg82kpqrmqnq" path="res://game/volume_bar.gd" id="1_vasa2"]
 [ext_resource type="Script" uid="uid://b3dbw6bjtyb6c" path="res://game/stamina_bar.gd" id="2_h7iqs"]
-[ext_resource type="Texture2D" uid="uid://68hlwvfckl48" path="res://sprites/circle.png" id="4_4fuuu"]
 [ext_resource type="Script" uid="uid://bjpy14lpp3k24" path="res://game/rage_bar.gd" id="4_dakft"]
-[ext_resource type="Script" uid="uid://kt4vxmhjap7q" path="res://game/player.gd" id="4_dxrkv"]
 [ext_resource type="PackedScene" uid="uid://bxobe117xbl5s" path="res://enemy/enemy.tscn" id="7_u5opy"]
 [ext_resource type="Script" uid="uid://bacwne2ag8up6" path="res://enemy/enemy_manager.gd" id="8_l8g03"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_gt8fi"]
-radius = 1000.0
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_3tyr6"]
-radius = 50.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vasa2"]
 bg_color = Color(0.73333335, 0.039215688, 0.11764706, 1)
@@ -40,38 +33,8 @@ corner_radius_bottom_left = 6
 
 [node name="Node2D" type="Node2D" unique_id=659922466]
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=37935650 groups=["player"]]
+[node name="Player" parent="." unique_id=899847079 instance=ExtResource("1_u5opy")]
 position = Vector2(640, 360)
-motion_mode = 1
-script = ExtResource("4_dxrkv")
-dash_velocity = 4000.0
-
-[node name="EnemyArea" type="Area2D" parent="Player" unique_id=1852606542]
-collision_mask = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/EnemyArea" unique_id=1949616349]
-shape = SubResource("CircleShape2D_gt8fi")
-
-[node name="Body" type="Sprite2D" parent="Player" unique_id=1229773663]
-texture = ExtResource("4_4fuuu")
-
-[node name="LeftHand" type="Sprite2D" parent="Player" unique_id=372525483]
-z_index = 100
-position = Vector2(60, -65)
-scale = Vector2(0.39999998, 0.39999998)
-texture = ExtResource("4_4fuuu")
-
-[node name="RightHand" type="Sprite2D" parent="Player" unique_id=1031963895]
-z_index = 100
-position = Vector2(-60, -65)
-scale = Vector2(0.4, 0.4)
-texture = ExtResource("4_4fuuu")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=154879196]
-shape = SubResource("CircleShape2D_3tyr6")
-
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1384607017]
-zoom = Vector2(0.7, 0.7)
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=977255448]
 
@@ -210,6 +173,4 @@ script = ExtResource("8_l8g03")
 enemy = ExtResource("7_u5opy")
 spawn_range = Vector2(1000, 1500)
 
-[connection signal="body_entered" from="Player/EnemyArea" to="HUD/Margin/VolumeBar" method="_on_enemy_area_body_entered"]
-[connection signal="body_exited" from="Player/EnemyArea" to="HUD/Margin/VolumeBar" method="_on_enemy_area_body_exited"]
 [connection signal="dash" from="HUD/Margin/BottomVBox/StaminaBar" to="Player" method="_on_stamina_bar_dash"]
