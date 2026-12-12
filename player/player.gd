@@ -25,6 +25,8 @@ var attack_cooldown := 0.0
 var attacking_hand: Area2D
 var hit_enemies: Array[Node2D]
 
+@export var health_siphon := 7.5
+
 @onready var ground: Sprite2D = $"../Ground"
 
 
@@ -101,14 +103,16 @@ func try_damage():
 		if hit_enemies.has(body):
 			continue
 		
-		body.damage(attack)
-		hit_enemies.append(body)
+		if body.damage(attack):
+			damage(-health_siphon)
+		else:
+			hit_enemies.append(body)
 		
 		spawn_hit_marker(attack)
 
 
 func damage(damage: float):
-	health -= damage
+	health = clampf(health - damage, 0, 100)
 	health_changed.emit(health)
 
 

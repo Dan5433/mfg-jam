@@ -63,8 +63,11 @@ func try_damage():
 
 
 
-func damage(damage: float):
+func damage(damage: float) -> bool:
 	health -= damage
 	
 	if health <= 0:
 		queue_free()
+		return true
+	
+	return false
