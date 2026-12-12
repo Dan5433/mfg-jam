@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://3duxg57kgfmm" path="res://scripts/volume_bar_stream.gd" id="1_l1rk1"]
 [ext_resource type="PackedScene" uid="uid://bbh75grtiqrs7" path="res://player/player.tscn" id="1_u5opy"]
 [ext_resource type="Script" uid="uid://dvg82kpqrmqnq" path="res://game/volume_bar.gd" id="1_vasa2"]
+[ext_resource type="Script" uid="uid://btubn5i78p5sf" path="res://game/game.gd" id="1_vsp63"]
 [ext_resource type="Script" uid="uid://b3dbw6bjtyb6c" path="res://game/stamina_bar.gd" id="2_h7iqs"]
 [ext_resource type="Script" uid="uid://bjpy14lpp3k24" path="res://game/rage_bar.gd" id="4_dakft"]
 [ext_resource type="Script" uid="uid://bc6t28nyiqtw7" path="res://game/health_bar.gd" id="4_y36n6"]
@@ -93,6 +94,7 @@ shader = SubResource("Shader_qf6n1")
 shader_parameter/circle_radius = 1.0
 
 [node name="Node2D" type="Node2D" unique_id=659922466]
+script = ExtResource("1_vsp63")
 
 [node name="Player" parent="." unique_id=899847079 instance=ExtResource("1_u5opy")]
 storm_damage = 2.5
