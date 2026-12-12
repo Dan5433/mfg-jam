@@ -10,6 +10,8 @@ signal health_changed(health: float)
 @export var dash_velocity := 1500.0
 
 var health := 100.0
+var in_storm := false
+@export var storm_damage := 1.0
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var left_hand: Area2D = $LeftHand
@@ -55,6 +57,9 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
+	if in_storm:
+		damage(delta)
+	
 	look_at(get_global_mouse_position())
 	rotation_degrees += 90
 	
@@ -106,8 +111,15 @@ func calculate_speed() -> float:
 	return speed * sprint_multiplier if stamina_bar.sprinting else speed
 
 
-func _on_safe_border_area_body_exited(body: Node2D) -> void:
+func _on_safe_storm_area_body_entered(body: Node2D) -> void:
 	if body != self:
 		return
 	
-	print("in storm!")
+	in_storm = false
+
+
+func _on_safe_storm_area_body_exited(body: Node2D) -> void:
+	if body != self:
+		return
+	
+	in_storm = true

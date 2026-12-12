@@ -95,6 +95,7 @@ shader_parameter/circle_radius = 1.0
 [node name="Node2D" type="Node2D" unique_id=659922466]
 
 [node name="Player" parent="." unique_id=899847079 instance=ExtResource("1_u5opy")]
+storm_damage = 2.5
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=977255448]
 
@@ -273,6 +274,7 @@ visibility_rect = Rect2(-5591.4, -5568.765, 5625, 5625)
 process_material = SubResource("ParticleProcessMaterial_3tyr6")
 
 [node name="ColorRect" type="ColorRect" parent="Storm" unique_id=1967071522]
+z_index = 1000
 material = SubResource("ShaderMaterial_gt8fi")
 offset_left = -7954.951
 offset_top = -7954.951
@@ -283,4 +285,5 @@ color = Color(0.72135246, 0.20285092, 0.78818816, 0.65000004)
 [connection signal="health_changed" from="Player" to="HUD/Margin/BottomVBox/HealthBar" method="_on_player_health_changed"]
 [connection signal="dash" from="HUD/Margin/BottomVBox/StaminaBar" to="Player" method="_on_stamina_bar_dash"]
 [connection signal="wave_advanced" from="Enemy Manager" to="Storm/SafeStormArea" method="_on_enemy_manager_wave_advanced"]
-[connection signal="body_exited" from="Storm/SafeStormArea" to="Player" method="_on_safe_border_area_body_exited"]
+[connection signal="body_entered" from="Storm/SafeStormArea" to="Player" method="_on_safe_storm_area_body_entered"]
+[connection signal="body_exited" from="Storm/SafeStormArea" to="Player" method="_on_safe_storm_area_body_exited"]
