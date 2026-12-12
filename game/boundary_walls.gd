@@ -12,6 +12,6 @@ extends StaticBody2D
 func _ready() -> void:
 	(top.shape as WorldBoundaryShape2D).distance = ground.region_rect.size.y / -2.0
 	(bottom.shape as WorldBoundaryShape2D).distance = ground.region_rect.size.y / -2.0
-	(left.shape as WorldBoundaryShape2D).distance =ground.region_rect.size.x / -2.0
+	(left.shape as WorldBoundaryShape2D).distance = ground.region_rect.size.x / -2.0
 	(right.shape as WorldBoundaryShape2D).distance = ground.region_rect.size.x / -2.0
 	

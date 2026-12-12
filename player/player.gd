@@ -104,3 +104,10 @@ func damage(damage: float):
 
 func calculate_speed() -> float:
 	return speed * sprint_multiplier if stamina_bar.sprinting else speed
+
+
+func _on_safe_border_area_body_exited(body: Node2D) -> void:
+	if body != self:
+		return
+	
+	print("in storm!")
