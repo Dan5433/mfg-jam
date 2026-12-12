@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dvg82kpqrmqnq" path="res://game/volume_bar.gd" id="1_vasa2"]
 [ext_resource type="Script" uid="uid://b3dbw6bjtyb6c" path="res://game/stamina_bar.gd" id="2_h7iqs"]
 [ext_resource type="Script" uid="uid://bjpy14lpp3k24" path="res://game/rage_bar.gd" id="4_dakft"]
+[ext_resource type="Script" uid="uid://bc6t28nyiqtw7" path="res://game/health_bar.gd" id="4_y36n6"]
 [ext_resource type="PackedScene" uid="uid://bxobe117xbl5s" path="res://enemy/enemy.tscn" id="7_u5opy"]
 [ext_resource type="Script" uid="uid://bacwne2ag8up6" path="res://enemy/enemy_manager.gd" id="8_l8g03"]
 
@@ -123,6 +124,7 @@ size_flags_vertical = 8
 theme_override_styles/fill = SubResource("StyleBoxFlat_oa53l")
 step = 0.0
 value = 100.0
+script = ExtResource("4_y36n6")
 
 [node name="Label" type="Label" parent="HUD/Margin/BottomVBox/HealthBar" unique_id=338606711]
 layout_mode = 1
@@ -173,4 +175,5 @@ script = ExtResource("8_l8g03")
 enemy = ExtResource("7_u5opy")
 spawn_range = Vector2(1000, 1500)
 
+[connection signal="health_changed" from="Player" to="HUD/Margin/BottomVBox/HealthBar" method="_on_player_health_changed"]
 [connection signal="dash" from="HUD/Margin/BottomVBox/StaminaBar" to="Player" method="_on_stamina_bar_dash"]

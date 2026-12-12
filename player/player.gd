@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 
-signal punch(damage: float)
+signal health_changed(health: float)
 
 @onready var stamina_bar: ProgressBar = $"../HUD/Margin/BottomVBox/StaminaBar"
 
@@ -9,12 +9,16 @@ signal punch(damage: float)
 @export var sprint_multiplier := 1.3
 @export var dash_velocity := 1500.0
 
-@onready var animation_player: AnimationPlayer = $AnimationPlayer
-@onready var left_hand: StaticBody2D = $LeftHand
-@onready var right_hand: StaticBody2D = $RightHand
+var health := 100.0
 
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var left_hand: Area2D = $LeftHand
+@onready var right_hand: Area2D = $RightHand
+
+var attack_cooldown := 0.0
 @export var attacking := false
-var attacking_hand: StaticBody2D
+var attacking_hand: Area2D
+var hit_enemies: Array[Node2D]
 
 
 func _physics_process(delta: float) -> void:
@@ -31,17 +35,22 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y = move_toward(velocity.y, 0, calculated_speed)
 
+	if animation_player.is_playing():
+		velocity = Vector2.ZERO
+		
 	move_and_slide()
 	
 	if attacking:
-		punch.emit(20)
+		try_damage()
 
 
 func _process(delta: float) -> void:
 	look_at(get_global_mouse_position())
 	rotation_degrees += 90
 	
-	if Input.is_action_pressed("attack") and not animation_player.is_playing():
+	attack_cooldown -= delta
+	
+	if Input.is_action_pressed("attack") and not animation_player.is_playing() and attack_cooldown <= 0:
 		start_punch()
 
 
@@ -50,13 +59,29 @@ func _on_stamina_bar_dash(direction: int) -> void:
 
 
 func start_punch():
+	hit_enemies.clear()
 	attacking = true
+	attack_cooldown = 0.75
 	if animation_player.assigned_animation == "punch_left":
 		attacking_hand = right_hand
 		animation_player.play("punch_right")
 	else:
 		attacking_hand = left_hand
 		animation_player.play("punch_left")
+
+
+func try_damage():
+	for body in attacking_hand.get_overlapping_bodies():
+		if hit_enemies.has(body):
+			continue
+		
+		body.damage(20)
+		hit_enemies.append(body)
+
+
+func damage(damage: float):
+	health -= damage
+	health_changed.emit(health)
 
 
 func calculate_speed() -> float:
