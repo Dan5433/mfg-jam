@@ -16,9 +16,12 @@ var in_storm := false
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var left_hand: Area2D = $LeftHand
 @onready var right_hand: Area2D = $RightHand
+@onready var body: Sprite2D = $Body
 
 var attack_cooldown := 0.0
+@export var attack := 10.0
 @export var attacking := false
+@export var hit_marker: PackedScene
 var attacking_hand: Area2D
 var hit_enemies: Array[Node2D]
 
@@ -98,8 +101,10 @@ func try_damage():
 		if hit_enemies.has(body):
 			continue
 		
-		body.damage(20)
+		body.damage(attack)
 		hit_enemies.append(body)
+		
+		spawn_hit_marker(attack)
 
 
 func damage(damage: float):
@@ -109,6 +114,14 @@ func damage(damage: float):
 
 func calculate_speed() -> float:
 	return speed * sprint_multiplier if stamina_bar.sprinting else speed
+
+
+func spawn_hit_marker(damage: float):
+	var instance: Label = hit_marker.instantiate()
+	instance.text = str(damage)
+	instance.add_theme_color_override("font_color", body.modulate)
+	instance.global_position = attacking_hand.global_position
+	add_sibling(instance)
 
 
 func _on_safe_storm_area_body_entered(body: Node2D) -> void:

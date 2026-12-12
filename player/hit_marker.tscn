@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b70g6wsmpxoth"]
+
+[ext_resource type="Script" uid="uid://cu6k1g8ldax6p" path="res://player/hit_marker.gd" id="1_pvo6a"]
+
+[node name="Label" type="Label" unique_id=927889003]
+z_index = 500
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -17.5
+offset_right = 20.0
+offset_bottom = 17.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+text = "20"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("1_pvo6a")
