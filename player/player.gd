@@ -49,25 +49,33 @@ func _process(delta: float) -> void:
 	rotation_degrees += 90
 	
 	attack_cooldown -= delta
+	if animation_player.is_playing() or attack_cooldown > 0:
+		return
 	
-	if Input.is_action_pressed("attack") and not animation_player.is_playing() and attack_cooldown <= 0:
-		start_punch()
+	var punch_left := Input.is_action_pressed("punch left")
+	var punch_right := Input.is_action_pressed("punch right")
+	if punch_left or punch_right:
+		hit_enemies.clear()
+		attacking = true
+		attack_cooldown = 0.75
+	if punch_left:
+		punch_left()
+	if punch_right:
+		punch_right()
 
 
 func _on_stamina_bar_dash(direction: int) -> void:
 	velocity.x += dash_velocity * direction
 
 
-func start_punch():
-	hit_enemies.clear()
-	attacking = true
-	attack_cooldown = 0.75
-	if animation_player.assigned_animation == "punch_left":
-		attacking_hand = right_hand
-		animation_player.play("punch_right")
-	else:
-		attacking_hand = left_hand
-		animation_player.play("punch_left")
+func punch_left():
+	attacking_hand = left_hand
+	animation_player.play("punch_left")
+
+
+func punch_right():
+	attacking_hand = right_hand
+	animation_player.play("punch_right")
 
 
 func try_damage():
