@@ -9,7 +9,7 @@ signal wave_advanced(wave: int)
 
 var wave := 0
 var spawn_cooldown := 0.0
-var enemies_left_to_spawn := base_enemy_amount
+var enemies_left_to_spawn: int
 
 @onready var wave_label: Label = $"../HUD/Margin/TopLeftVBox/Wave"
 @onready var enemies_left_label: Label = $"../HUD/Margin/TopLeftVBox/EnemiesLeft"
@@ -17,6 +17,7 @@ var enemies_left_to_spawn := base_enemy_amount
 
 
 func _ready() -> void:
+	enemies_left_to_spawn = base_enemy_amount
 	randomize()
 
 

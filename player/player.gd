@@ -27,6 +27,8 @@ var hit_enemies: Array[Node2D]
 
 @export var health_siphon := 7.5
 var rage: float
+@onready var rage_bar: ProgressBar = $"../HUD/Margin/RageBar"
+@export var ult_damage := 90.0
 
 @onready var ground: Sprite2D = $"../Ground"
 
@@ -109,7 +111,7 @@ func try_damage():
 			damage(-health_siphon)
 			
 		hit_enemies.append(body)
-		spawn_hit_marker(damage)
+		spawn_hit_marker(damage, attacking_hand.global_position)
 
 
 func damage(damage: float):
@@ -118,16 +120,26 @@ func damage(damage: float):
 	health_changed.emit(health)
 
 
+func rage_ult():
+	rage_bar.draining = true
+	
+	for body: Node2D in $UltArea.get_overlapping_bodies():
+		if body.damage(ult_damage):
+			damage(-health_siphon)
+		
+		spawn_hit_marker(ult_damage, body.global_position)
+
+
 func calculate_speed() -> float:
 	var rage_speed = speed * pow(0.995, rage)
 	return rage_speed * sprint_multiplier if stamina_bar.sprinting else rage_speed
 
 
-func spawn_hit_marker(damage: float):
+func spawn_hit_marker(damage: float, position: Vector2):
 	var instance: Label = hit_marker.instantiate()
 	instance.text = str(roundf(damage * 10) / 10)
 	instance.add_theme_color_override("font_color", body.modulate)
-	instance.global_position = attacking_hand.global_position
+	instance.global_position = position
 	add_sibling(instance)
 
 
@@ -147,3 +159,7 @@ func _on_safe_storm_area_body_exited(body: Node2D) -> void:
 
 func _on_rage_bar_value_changed(value: float) -> void:
 	rage = value
+	
+	if rage == rage_bar.max_value:
+		animation_player.stop()
+		animation_player.play("full_rage")
