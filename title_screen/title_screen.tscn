@@ -39,15 +39,22 @@ modulate_color = Color(0.1, 0.1, 0.1, 1)
 [sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_3tyr6"]
 
 [node name="Node2D" type="Node2D" unique_id=659922466]
+process_mode = 3
 script = ExtResource("1_2dq6q")
 
-[node name="BG" type="Sprite2D" parent="." unique_id=1397046178]
+[node name="BG" type="CanvasLayer" parent="." unique_id=383605964]
+
+[node name="BG" type="TextureRect" parent="BG" unique_id=371793219]
 modulate = Color(0.03529412, 0.5294118, 0.29803923, 1)
 texture_repeat = 2
-position = Vector2(641, 357)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
 texture = ExtResource("1_dxpbd")
-region_enabled = true
-region_rect = Rect2(640, 7, 1280, 720)
+stretch_mode = 1
 
 [node name="Title" type="CanvasLayer" parent="." unique_id=606080047]
 
@@ -76,6 +83,7 @@ horizontal_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+offset_transform_enabled = true
 theme_override_constants/separation = 25
 alignment = 1
 
@@ -115,6 +123,19 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_vbjqi")
 theme_override_styles/hover = SubResource("StyleBoxTexture_0m3ch")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_fk0fn")
 text = "how to play"
+icon_alignment = 1
+expand_icon = true
+
+[node name="Quit" type="Button" parent="Title/MarginContainer/VBoxContainer" unique_id=725330832]
+custom_minimum_size = Vector2(300, 75)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_2dq6q")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_vbjqi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0m3ch")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_fk0fn")
+text = "quit"
 icon_alignment = 1
 expand_icon = true
 
@@ -173,3 +194,8 @@ autoplay = true
 bus = &"Record"
 script = ExtResource("1_g2mvh")
 volume_bar = NodePath("../VolumeCheck/MarginContainer/CenterContainer/ProgressBar")
+
+[connection signal="pressed" from="Title/MarginContainer/VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Title/MarginContainer/VBoxContainer/MicCheck" to="." method="_on_mic_check_pressed"]
+[connection signal="pressed" from="Title/MarginContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="VolumeCheck/MarginContainer/Back" to="." method="_on_back_pressed"]

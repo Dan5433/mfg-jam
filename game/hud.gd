@@ -10,10 +10,12 @@ signal retry
 @onready var volume_bar: ProgressBar = $Margin/VolumeBar
 
 @onready var retry_button: Button = $DeathScreen/CenterContainer/VBoxContainer/Retry
+@onready var title_screen_button: Button = $DeathScreen/CenterContainer/VBoxContainer/TitleScreen
 
 
 func _ready() -> void:
 	retry_button.pressed.connect(press_retry)
+	title_screen_button.pressed.connect(back_to_title)
 
 
 func play_death_animation():
@@ -27,6 +29,10 @@ func _on_player_health_changed(health: float) -> void:
 func press_retry():
 	animation_player.play("RESET")
 	retry.emit()
+
+
+func back_to_title():
+	get_tree().change_scene_to_file("res://title_screen/title_screen.tscn")
 
 
 func _on_player_drain_rage() -> void:
