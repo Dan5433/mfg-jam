@@ -430,7 +430,6 @@ libraries/ = SubResource("AnimationLibrary_kx4u5")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=590488672 node_paths=PackedStringArray("volume_bar")]
 stream = SubResource("AudioStreamMicrophone_iik6b")
-autoplay = true
 bus = &"Record"
 script = ExtResource("6_kx4u5")
 volume_bar = NodePath("../Margin/VolumeBar")

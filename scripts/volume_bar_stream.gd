@@ -3,13 +3,15 @@ extends AudioStreamPlayer
 
 @export var volume_bar: ProgressBar
 
-var effect: AudioEffectRecord
 var record_bus_id
 
 
 func _ready() -> void:
 	record_bus_id = AudioServer.get_bus_index("Record")
-	effect = AudioServer.get_bus_effect(record_bus_id, 0)
+	
+	# wait so hardware stream doesnt bug out
+	await get_tree().create_timer(0.05).timeout
+	play()
 
 
 func _process(delta: float) -> void:
