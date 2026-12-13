@@ -1,7 +1,8 @@
 extends CharacterBody2D
 
-
+signal drain_rage
 signal health_changed(health: float)
+signal enemy_count_changed(change: int)
 
 @onready var stamina_bar: ProgressBar = $"../HUD/Margin/BottomVBox/StaminaBar"
 
@@ -27,7 +28,6 @@ var hit_enemies: Array[Node2D]
 
 @export var health_siphon := 7.5
 var rage: float
-@onready var rage_bar: ProgressBar = $"../HUD/Margin/RageBar"
 @export var ult_damage := 90.0
 
 @onready var hud: CanvasLayer = $"../HUD"
@@ -126,7 +126,7 @@ func damage(damage: float):
 
 
 func rage_ult():
-	rage_bar.draining = true
+	drain_rage.emit()
 	
 	for body: Node2D in $UltArea.get_overlapping_bodies():
 		if body.damage(ult_damage):
@@ -167,10 +167,11 @@ func _on_safe_storm_area_body_exited(body: Node2D) -> void:
 	in_storm = true
 
 
-func _on_rage_bar_value_changed(value: float) -> void:
+func _on_hud_rage_changed(value: float) -> void:
 	rage = value
-	
-	if rage == rage_bar.max_value:
+
+
+func _on_hud_full_rage() -> void:
 		animation_player.stop()
 		animation_player.play("full_rage")
 
@@ -181,3 +182,11 @@ func _on_hud_retry() -> void:
 	global_position = Vector2.ZERO
 	health = 100.0
 	health_changed.emit(health)
+
+
+func _on_enemy_area_body_entered(body: Node2D) -> void:
+	enemy_count_changed.emit(1)
+
+
+func _on_enemy_area_body_exited(body: Node2D) -> void:
+	enemy_count_changed.emit(-1)

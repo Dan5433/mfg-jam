@@ -203,7 +203,7 @@ layout_mode = 2
 size_flags_horizontal = 8
 step = 0.0
 script = ExtResource("2_6det4")
-rage_volume_threshold = 10.0
+rage_exponential_base = 1.2
 
 [node name="Label" type="Label" parent="Margin/VolumeBar" unique_id=1276528247]
 layout_mode = 1
@@ -333,3 +333,4 @@ volume_bar = NodePath("../Margin/VolumeBar")
 
 [connection signal="retry" from="." to="Margin/RageBar" method="_on_hud_retry"]
 [connection signal="retry" from="." to="Margin/BottomVBox/StaminaBar" method="_on_hud_retry"]
+[connection signal="value_changed" from="Margin/RageBar" to="." method="_on_rage_bar_value_changed"]
