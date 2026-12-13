@@ -78,7 +78,7 @@ func _process(delta: float) -> void:
 	if punch_left or punch_right:
 		hit_enemies.clear()
 		attacking = true
-		attack_cooldown = 0.75
+		attack_cooldown = 0.85 * pow(0.99, rage)
 	if punch_left:
 		punch_left()
 	if punch_right:
