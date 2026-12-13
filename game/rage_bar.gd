@@ -25,3 +25,7 @@ func _process(delta: float) -> void:
 	var hands_color := normal_player_color.lerp(raging_player_color, fill_amount * hands_color_fraction)
 	left_hand.modulate = hands_color
 	right_hand.modulate = hands_color
+
+
+func _on_hud_retry() -> void:
+	value = 0

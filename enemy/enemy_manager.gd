@@ -60,3 +60,12 @@ func advance_wave():
 	enemies_left_to_spawn = base_enemy_amount * pow(1.25, wave - 1)
 	
 	wave_advanced.emit(wave)
+
+
+func _on_hud_retry() -> void:
+	for enemy in get_children():
+		enemy.queue_free()
+	
+	wave = 0
+	spawn_cooldown = 0
+	advance_wave()

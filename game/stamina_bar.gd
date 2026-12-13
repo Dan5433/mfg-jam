@@ -1,5 +1,6 @@
 extends ProgressBar
 
+
 signal dash(direction: int)
 
 @export var stamina_recharge_multiplier := 0.5
@@ -12,6 +13,8 @@ var exhausted := false
 
 
 func _ready() -> void:
+	var player = get_tree().get_first_node_in_group("player")
+	dash.connect(player._on_stamina_bar_dash)
 	value = max_value
 
 
@@ -36,3 +39,7 @@ func _process(delta: float) -> void:
 		
 	if(exhausted and value >= exhausted_recharge_threshold):
 		exhausted = false
+
+
+func _on_hud_retry() -> void:
+	value = max_value

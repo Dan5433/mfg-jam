@@ -1,0 +1,335 @@
+[gd_scene format=3 uid="uid://bkfla0kmuyd7q"]
+
+[ext_resource type="Script" uid="uid://pkxaj7jfvu24" path="res://game/hud.gd" id="1_6det4"]
+[ext_resource type="Script" uid="uid://bjpy14lpp3k24" path="res://game/rage_bar.gd" id="1_wwmge"]
+[ext_resource type="Script" uid="uid://dvg82kpqrmqnq" path="res://game/volume_bar.gd" id="2_6det4"]
+[ext_resource type="Script" uid="uid://b3dbw6bjtyb6c" path="res://game/stamina_bar.gd" id="4_iik6b"]
+[ext_resource type="Script" uid="uid://3duxg57kgfmm" path="res://scripts/volume_bar_stream.gd" id="6_kx4u5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vasa2"]
+bg_color = Color(0.73333335, 0.039215688, 0.11764706, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oa53l"]
+bg_color = Color(0.17280002, 0.72, 0.22751996, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h7iqs"]
+bg_color = Color(0.08030001, 0.42680663, 0.73, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="Animation" id="Animation_wwmge"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DeathScreen:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -720)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DeathScreen/CenterContainer:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DeathScreen/CenterContainer/VBoxContainer/Retry:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("DeathScreen/CenterContainer/VBoxContainer/Title Screen:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_6det4"]
+resource_name = "game_over"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DeathScreen:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -720), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DeathScreen/CenterContainer:modulate")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DeathScreen/CenterContainer/VBoxContainer/Retry:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("DeathScreen/CenterContainer/VBoxContainer/Title Screen:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kx4u5"]
+_data = {
+&"RESET": SubResource("Animation_wwmge"),
+&"game_over": SubResource("Animation_6det4")
+}
+
+[sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_iik6b"]
+
+[node name="HUD" type="CanvasLayer" unique_id=406006817]
+script = ExtResource("1_6det4")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1468262129]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="TopLeftVBox" type="VBoxContainer" parent="Margin" unique_id=1893547919]
+layout_mode = 2
+
+[node name="Wave" type="Label" parent="Margin/TopLeftVBox" unique_id=1556060131]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Wave: 0"
+
+[node name="EnemiesAlive" type="Label" parent="Margin/TopLeftVBox" unique_id=1878299528]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Enemies Alive: 0"
+
+[node name="EnemySpawnsLeft" type="Label" parent="Margin/TopLeftVBox" unique_id=1480007200]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Enemy Spawns Left: 0"
+
+[node name="RageBar" type="ProgressBar" parent="Margin" unique_id=37852825]
+custom_minimum_size = Vector2(400, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/fill = SubResource("StyleBoxFlat_vasa2")
+max_value = 30.0
+step = 0.0
+script = ExtResource("1_wwmge")
+raging_player_color = Color(0.83, 0.23239997, 0.30212006, 1)
+hands_color_fraction = 0.8
+drain_time = 4.0
+
+[node name="Label" type="Label" parent="Margin/RageBar" unique_id=53144503]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = -11.5
+offset_right = 45.0
+offset_bottom = 11.5
+grow_vertical = 2
+text = "Rage"
+vertical_alignment = 1
+
+[node name="VolumeBar" type="ProgressBar" parent="Margin" unique_id=825415990]
+custom_minimum_size = Vector2(200, 25)
+layout_mode = 2
+size_flags_horizontal = 8
+step = 0.0
+script = ExtResource("2_6det4")
+rage_volume_threshold = 10.0
+
+[node name="Label" type="Label" parent="Margin/VolumeBar" unique_id=1276528247]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = -11.5
+offset_right = 45.0
+offset_bottom = 11.5
+grow_vertical = 2
+text = "Volume"
+vertical_alignment = 1
+
+[node name="BottomVBox" type="VBoxContainer" parent="Margin" unique_id=730868547]
+layout_mode = 2
+offset_transform_position = Vector2(0, -20)
+theme_override_constants/separation = 25
+alignment = 2
+
+[node name="HealthBar" type="ProgressBar" parent="Margin/BottomVBox" unique_id=183062405]
+custom_minimum_size = Vector2(300, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_styles/fill = SubResource("StyleBoxFlat_oa53l")
+step = 0.0
+value = 100.0
+
+[node name="Label" type="Label" parent="Margin/BottomVBox/HealthBar" unique_id=1210557043]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = -11.5
+offset_right = 45.0
+offset_bottom = 11.5
+grow_vertical = 2
+text = "Health"
+vertical_alignment = 1
+
+[node name="StaminaBar" type="ProgressBar" parent="Margin/BottomVBox" unique_id=634495319]
+custom_minimum_size = Vector2(300, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_styles/fill = SubResource("StyleBoxFlat_h7iqs")
+max_value = 12.0
+step = 0.0
+script = ExtResource("4_iik6b")
+dash_stamina_drain = 3.0
+
+[node name="Label" type="Label" parent="Margin/BottomVBox/StaminaBar" unique_id=1747339289]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = -11.5
+offset_right = 45.0
+offset_bottom = 11.5
+grow_vertical = 2
+text = "Stamina"
+vertical_alignment = 1
+
+[node name="DeathScreen" type="ColorRect" parent="." unique_id=530544596]
+process_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -720.0
+offset_bottom = -720.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0.49010885, 0.012920001, 0, 0.8)
+
+[node name="CenterContainer" type="CenterContainer" parent="DeathScreen" unique_id=1668094843]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DeathScreen/CenterContainer" unique_id=2062331111]
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="DeathScreen/CenterContainer/VBoxContainer" unique_id=1522890138]
+layout_mode = 2
+theme_override_font_sizes/font_size = 80
+text = "You're Ded"
+horizontal_alignment = 1
+
+[node name="Retry" type="Button" parent="DeathScreen/CenterContainer/VBoxContainer" unique_id=233462270]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 32
+disabled = true
+text = "try again"
+
+[node name="Title Screen" type="Button" parent="DeathScreen/CenterContainer/VBoxContainer" unique_id=988322897]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 32
+disabled = true
+text = "give up"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=25240029]
+process_mode = 3
+libraries/ = SubResource("AnimationLibrary_kx4u5")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=590488672 node_paths=PackedStringArray("volume_bar")]
+stream = SubResource("AudioStreamMicrophone_iik6b")
+autoplay = true
+bus = &"Record"
+script = ExtResource("6_kx4u5")
+volume_bar = NodePath("../Margin/VolumeBar")
+
+[connection signal="retry" from="." to="Margin/RageBar" method="_on_hud_retry"]
+[connection signal="retry" from="." to="Margin/BottomVBox/StaminaBar" method="_on_hud_retry"]

@@ -30,6 +30,8 @@ var rage: float
 @onready var rage_bar: ProgressBar = $"../HUD/Margin/RageBar"
 @export var ult_damage := 90.0
 
+@onready var hud: CanvasLayer = $"../HUD"
+
 @onready var ground: Sprite2D = $"../Ground"
 
 
@@ -118,6 +120,9 @@ func damage(damage: float):
 	var rage_damage = damage * pow(1.015, rage)
 	health = clampf(health - rage_damage, 0, 100)
 	health_changed.emit(health)
+	
+	if health <= 0:
+		death()
 
 
 func rage_ult():
@@ -128,6 +133,11 @@ func rage_ult():
 			damage(-health_siphon)
 		
 		spawn_hit_marker(ult_damage, body.global_position)
+
+
+func death():
+	get_tree().paused = true
+	hud.play_death_animation()
 
 
 func calculate_speed() -> float:
@@ -163,3 +173,11 @@ func _on_rage_bar_value_changed(value: float) -> void:
 	if rage == rage_bar.max_value:
 		animation_player.stop()
 		animation_player.play("full_rage")
+
+
+func _on_hud_retry() -> void:
+	get_tree().paused = false
+	
+	global_position = Vector2.ZERO
+	health = 100.0
+	health_changed.emit(health)
