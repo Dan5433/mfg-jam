@@ -79,15 +79,18 @@ theme_override_font_sizes/font_size = 85
 text = "Rage Rages"
 horizontal_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Title/MarginContainer" unique_id=946016938]
+[node name="MarginContainer" type="MarginContainer" parent="Title/MarginContainer" unique_id=1823593267]
+layout_mode = 2
+theme_override_constants/margin_top = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Title/MarginContainer/MarginContainer" unique_id=946016938]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-offset_transform_enabled = true
 theme_override_constants/separation = 25
 alignment = 1
 
-[node name="Play" type="Button" parent="Title/MarginContainer/VBoxContainer" unique_id=266103939]
+[node name="Play" type="Button" parent="Title/MarginContainer/MarginContainer/VBoxContainer" unique_id=266103939]
 custom_minimum_size = Vector2(300, 75)
 layout_mode = 2
 size_flags_vertical = 4
@@ -100,7 +103,7 @@ text = "play"
 icon_alignment = 1
 expand_icon = true
 
-[node name="MicCheck" type="Button" parent="Title/MarginContainer/VBoxContainer" unique_id=1618017115]
+[node name="MicCheck" type="Button" parent="Title/MarginContainer/MarginContainer/VBoxContainer" unique_id=1618017115]
 custom_minimum_size = Vector2(300, 75)
 layout_mode = 2
 size_flags_vertical = 4
@@ -113,7 +116,7 @@ text = "check mic"
 icon_alignment = 1
 expand_icon = true
 
-[node name="Tutorial" type="Button" parent="Title/MarginContainer/VBoxContainer" unique_id=1213104754]
+[node name="Tutorial" type="Button" parent="Title/MarginContainer/MarginContainer/VBoxContainer" unique_id=1213104754]
 custom_minimum_size = Vector2(300, 75)
 layout_mode = 2
 size_flags_vertical = 4
@@ -126,7 +129,7 @@ text = "how to play"
 icon_alignment = 1
 expand_icon = true
 
-[node name="Quit" type="Button" parent="Title/MarginContainer/VBoxContainer" unique_id=725330832]
+[node name="Quit" type="Button" parent="Title/MarginContainer/MarginContainer/VBoxContainer" unique_id=725330832]
 custom_minimum_size = Vector2(300, 75)
 layout_mode = 2
 size_flags_vertical = 4
@@ -188,6 +191,65 @@ text = "back
 icon_alignment = 1
 expand_icon = true
 
+[node name="Tutorial" type="CanvasLayer" parent="." unique_id=133126080]
+visible = false
+
+[node name="MarginContainer" type="MarginContainer" parent="Tutorial" unique_id=1734892787]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="Label" type="Label" parent="Tutorial/MarginContainer" unique_id=1157748776]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 75
+text = "How to Play"
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="Tutorial/MarginContainer" unique_id=825836498]
+custom_maximum_size = Vector2(700, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Label" type="Label" parent="Tutorial/MarginContainer/CenterContainer" unique_id=819687000]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "You play as Rage. He likes raging. Fill up the rage bar by being loud.
+You gain buffs and debuffs as your rage fills up and do a strong ultimate move when it fills fully. You fight enemies as a damaging storm closes in. As waves progress, more enemies spawn and the storm closes in faster and gets smaller.
+
+Movement = WASD
+Punch Left/Right = Mouse Left/Right
+Dash Left/Right = Q/E
+Sprint = Space or Shift
+Fullscreen = F11"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Back" type="Button" parent="Tutorial/MarginContainer" unique_id=2021269302]
+custom_minimum_size = Vector2(250, 75)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_2dq6q")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_vbjqi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0m3ch")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_fk0fn")
+text = "back
+"
+icon_alignment = 1
+expand_icon = true
+
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1542331417 node_paths=PackedStringArray("volume_bar")]
 stream = SubResource("AudioStreamMicrophone_3tyr6")
 autoplay = true
@@ -195,7 +257,9 @@ bus = &"Record"
 script = ExtResource("1_g2mvh")
 volume_bar = NodePath("../VolumeCheck/MarginContainer/CenterContainer/ProgressBar")
 
-[connection signal="pressed" from="Title/MarginContainer/VBoxContainer/Play" to="." method="_on_play_pressed"]
-[connection signal="pressed" from="Title/MarginContainer/VBoxContainer/MicCheck" to="." method="_on_mic_check_pressed"]
-[connection signal="pressed" from="Title/MarginContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="Title/MarginContainer/MarginContainer/VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Title/MarginContainer/MarginContainer/VBoxContainer/MicCheck" to="." method="_on_mic_check_pressed"]
+[connection signal="pressed" from="Title/MarginContainer/MarginContainer/VBoxContainer/Tutorial" to="." method="_on_tutorial_pressed"]
+[connection signal="pressed" from="Title/MarginContainer/MarginContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="VolumeCheck/MarginContainer/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Tutorial/MarginContainer/Back" to="." method="_on_back_pressed"]
