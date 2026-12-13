@@ -231,7 +231,8 @@ Movement = WASD
 Punch Left/Right = Mouse Left/Right
 Dash Left/Right = Q/E
 Sprint = Space or Shift
-Fullscreen = F11"
+Fullscreen = F11
+Pause = Esc"
 horizontal_alignment = 1
 autowrap_mode = 3
 

@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dvg82kpqrmqnq" path="res://game/volume_bar.gd" id="2_6det4"]
 [ext_resource type="Script" uid="uid://b3dbw6bjtyb6c" path="res://game/stamina_bar.gd" id="4_iik6b"]
 [ext_resource type="Texture2D" uid="uid://lu1c0onjxnqj" path="res://sprites/square.png" id="5_kx4u5"]
+[ext_resource type="Script" uid="uid://d1sl1jbllclbd" path="res://game/pause_screen.gd" id="6_iik6b"]
 [ext_resource type="Script" uid="uid://3duxg57kgfmm" path="res://scripts/volume_bar_stream.gd" id="6_kx4u5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vasa2"]
@@ -364,6 +365,65 @@ text = "give up"
 icon_alignment = 1
 expand_icon = true
 
+[node name="PauseScreen" type="ColorRect" parent="." unique_id=1470572298]
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0.1, 0.1, 0.1, 0.8)
+script = ExtResource("6_iik6b")
+
+[node name="CenterContainer" type="CenterContainer" parent="PauseScreen" unique_id=513448167]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseScreen/CenterContainer" unique_id=1857822322]
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="PauseScreen/CenterContainer/VBoxContainer" unique_id=32623571]
+layout_mode = 2
+theme_override_font_sizes/font_size = 80
+text = "You're Pausd"
+horizontal_alignment = 1
+
+[node name="Unpause" type="Button" parent="PauseScreen/CenterContainer/VBoxContainer" unique_id=570102457]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_iik6b")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_kx4u5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_u3slf")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_aiqsd")
+text = "unpaus"
+icon_alignment = 1
+expand_icon = true
+
+[node name="TitleScreen" type="Button" parent="PauseScreen/CenterContainer/VBoxContainer" unique_id=388107912]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_iik6b")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_kx4u5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_u3slf")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_aiqsd")
+text = "title screen"
+icon_alignment = 1
+expand_icon = true
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=25240029]
 process_mode = 3
 libraries/ = SubResource("AnimationLibrary_kx4u5")
@@ -378,3 +438,7 @@ volume_bar = NodePath("../Margin/VolumeBar")
 [connection signal="retry" from="." to="Margin/RageBar" method="_on_hud_retry"]
 [connection signal="retry" from="." to="Margin/BottomVBox/StaminaBar" method="_on_hud_retry"]
 [connection signal="value_changed" from="Margin/RageBar" to="." method="_on_rage_bar_value_changed"]
+[connection signal="pressed" from="DeathScreen/CenterContainer/VBoxContainer/Retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="DeathScreen/CenterContainer/VBoxContainer/TitleScreen" to="." method="_on_title_screen_pressed"]
+[connection signal="pressed" from="PauseScreen/CenterContainer/VBoxContainer/Unpause" to="PauseScreen" method="_on_unpause_pressed"]
+[connection signal="pressed" from="PauseScreen/CenterContainer/VBoxContainer/TitleScreen" to="." method="_on_title_screen_pressed"]
