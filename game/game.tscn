@@ -285,6 +285,7 @@ offset_bottom = 7954.951
 color = Color(0.72135246, 0.20285092, 0.78818816, 0.65000004)
 
 [connection signal="health_changed" from="Player" to="HUD/Margin/BottomVBox/HealthBar" method="_on_player_health_changed"]
+[connection signal="value_changed" from="HUD/Margin/RageBar" to="Player" method="_on_rage_bar_value_changed"]
 [connection signal="dash" from="HUD/Margin/BottomVBox/StaminaBar" to="Player" method="_on_stamina_bar_dash"]
 [connection signal="wave_advanced" from="Enemy Manager" to="Storm/SafeStormArea" method="_on_enemy_manager_wave_advanced"]
 [connection signal="body_entered" from="Storm/SafeStormArea" to="Player" method="_on_safe_storm_area_body_entered"]

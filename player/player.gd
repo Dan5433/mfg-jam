@@ -26,6 +26,7 @@ var attacking_hand: Area2D
 var hit_enemies: Array[Node2D]
 
 @export var health_siphon := 7.5
+var rage: float
 
 @onready var ground: Sprite2D = $"../Ground"
 
@@ -42,7 +43,7 @@ func _physics_process(delta: float) -> void:
 	var input = Input.get_vector("left", "right", "up", "down")
 	var calculated_speed = calculate_speed()
 	
-	if input.x and abs(velocity.x) <= calculated_speed:
+	if input.x and abs(velocity.x) <= calculated_speed + rage:
 		velocity.x = input.x * calculated_speed
 	else:
 		velocity.x = move_toward(velocity.x, 0, calculated_speed)
@@ -103,26 +104,29 @@ func try_damage():
 		if hit_enemies.has(body):
 			continue
 		
-		if body.damage(attack):
+		var damage = attack * pow(1.04, rage)
+		if body.damage(damage):
 			damage(-health_siphon)
 		else:
 			hit_enemies.append(body)
 		
-		spawn_hit_marker(attack)
+		spawn_hit_marker(damage)
 
 
 func damage(damage: float):
-	health = clampf(health - damage, 0, 100)
+	var rage_damage = damage * pow(1.015, rage)
+	health = clampf(health - rage_damage, 0, 100)
 	health_changed.emit(health)
 
 
 func calculate_speed() -> float:
-	return speed * sprint_multiplier if stamina_bar.sprinting else speed
+	var rage_speed = speed * pow(0.995, rage)
+	return rage_speed * sprint_multiplier if stamina_bar.sprinting else rage_speed
 
 
 func spawn_hit_marker(damage: float):
 	var instance: Label = hit_marker.instantiate()
-	instance.text = str(damage)
+	instance.text = str(roundf(damage * 10) / 10)
 	instance.add_theme_color_override("font_color", body.modulate)
 	instance.global_position = attacking_hand.global_position
 	add_sibling(instance)
@@ -140,3 +144,7 @@ func _on_safe_storm_area_body_exited(body: Node2D) -> void:
 		return
 	
 	in_storm = true
+
+
+func _on_rage_bar_value_changed(value: float) -> void:
+	rage = value
