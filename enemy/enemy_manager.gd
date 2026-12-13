@@ -64,8 +64,7 @@ func advance_wave():
 
 func _on_hud_retry() -> void:
 	for enemy in get_children():
-		enemy.queue_free()
+		enemy.free()
 	
 	wave = 0
 	spawn_cooldown = 0
-	advance_wave()
