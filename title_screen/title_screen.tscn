@@ -1,0 +1,175 @@
+[gd_scene format=3 uid="uid://b7oa1mnuglxx"]
+
+[ext_resource type="Script" uid="uid://b717hyaeuae0x" path="res://title_screen/title_screen.gd" id="1_2dq6q"]
+[ext_resource type="Texture2D" uid="uid://lu1c0onjxnqj" path="res://sprites/square.png" id="1_dxpbd"]
+[ext_resource type="Script" uid="uid://3duxg57kgfmm" path="res://scripts/volume_bar_stream.gd" id="1_g2mvh"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2dq6q"]
+texture = ExtResource("1_dxpbd")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+modulate_color = Color(0.3, 0.3, 0.3, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vbjqi"]
+texture = ExtResource("1_dxpbd")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+modulate_color = Color(0.2, 0.2, 0.2, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0m3ch"]
+texture = ExtResource("1_dxpbd")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+modulate_color = Color(0.25, 0.25, 0.25, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fk0fn"]
+texture = ExtResource("1_dxpbd")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+modulate_color = Color(0.1, 0.1, 0.1, 1)
+
+[sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_3tyr6"]
+
+[node name="Node2D" type="Node2D" unique_id=659922466]
+script = ExtResource("1_2dq6q")
+
+[node name="BG" type="Sprite2D" parent="." unique_id=1397046178]
+modulate = Color(0.03529412, 0.5294118, 0.29803923, 1)
+texture_repeat = 2
+position = Vector2(641, 357)
+texture = ExtResource("1_dxpbd")
+region_enabled = true
+region_rect = Rect2(640, 7, 1280, 720)
+
+[node name="Title" type="CanvasLayer" parent="." unique_id=606080047]
+
+[node name="MarginContainer" type="MarginContainer" parent="Title" unique_id=1734295439]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="Label" type="Label" parent="Title/MarginContainer" unique_id=460653898]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 85
+text = "Rage Rages"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Title/MarginContainer" unique_id=946016938]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="Play" type="Button" parent="Title/MarginContainer/VBoxContainer" unique_id=266103939]
+custom_minimum_size = Vector2(300, 75)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_2dq6q")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_vbjqi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0m3ch")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_fk0fn")
+text = "play"
+icon_alignment = 1
+expand_icon = true
+
+[node name="MicCheck" type="Button" parent="Title/MarginContainer/VBoxContainer" unique_id=1618017115]
+custom_minimum_size = Vector2(300, 75)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_2dq6q")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_vbjqi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0m3ch")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_fk0fn")
+text = "check mic"
+icon_alignment = 1
+expand_icon = true
+
+[node name="Tutorial" type="Button" parent="Title/MarginContainer/VBoxContainer" unique_id=1213104754]
+custom_minimum_size = Vector2(300, 75)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_2dq6q")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_vbjqi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0m3ch")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_fk0fn")
+text = "how to play"
+icon_alignment = 1
+expand_icon = true
+
+[node name="VolumeCheck" type="CanvasLayer" parent="." unique_id=905809555]
+visible = false
+
+[node name="MarginContainer" type="MarginContainer" parent="VolumeCheck" unique_id=2081766297]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="Label" type="Label" parent="VolumeCheck/MarginContainer" unique_id=1066753770]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 75
+text = "Volume Check"
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="VolumeCheck/MarginContainer" unique_id=1783465491]
+layout_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="VolumeCheck/MarginContainer/CenterContainer" unique_id=1915422731]
+custom_minimum_size = Vector2(400, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+step = 0.0
+
+[node name="Back" type="Button" parent="VolumeCheck/MarginContainer" unique_id=1030947962]
+custom_minimum_size = Vector2(250, 75)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_2dq6q")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_vbjqi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0m3ch")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_fk0fn")
+text = "back
+"
+icon_alignment = 1
+expand_icon = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1542331417 node_paths=PackedStringArray("volume_bar")]
+stream = SubResource("AudioStreamMicrophone_3tyr6")
+autoplay = true
+bus = &"Record"
+script = ExtResource("1_g2mvh")
+volume_bar = NodePath("../VolumeCheck/MarginContainer/CenterContainer/ProgressBar")

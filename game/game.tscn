@@ -81,7 +81,7 @@ enemy = ExtResource("7_u5opy")
 spawn_range = Vector2(1000, 1500)
 
 [node name="Ground" type="Sprite2D" parent="." unique_id=1697230400]
-modulate = Color(0.037099995, 0.53, 0.29997998, 1)
+modulate = Color(0.03529412, 0.5294118, 0.29803923, 1)
 z_index = -100
 texture_repeat = 2
 texture = ExtResource("9_l8g03")
