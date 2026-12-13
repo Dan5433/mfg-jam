@@ -122,10 +122,15 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Wave: 0"
 
-[node name="EnemiesLeft" type="Label" parent="HUD/Margin/TopLeftVBox" unique_id=2092766040]
+[node name="EnemiesAlive" type="Label" parent="HUD/Margin/TopLeftVBox" unique_id=2092766040]
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
-text = "Enemies Left: 0"
+text = "Enemies Alive: 0"
+
+[node name="EnemySpawnsLeft" type="Label" parent="HUD/Margin/TopLeftVBox" unique_id=1868027923]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Enemy Spawns Left: 0"
 
 [node name="RageBar" type="ProgressBar" parent="HUD/Margin" unique_id=560290366]
 custom_minimum_size = Vector2(400, 30)
@@ -134,7 +139,6 @@ size_flags_horizontal = 4
 theme_override_styles/fill = SubResource("StyleBoxFlat_vasa2")
 max_value = 30.0
 step = 0.0
-value = 29.0
 script = ExtResource("4_dakft")
 raging_player_color = Color(0.83, 0.23239997, 0.30212006, 1)
 hands_color_fraction = 0.8

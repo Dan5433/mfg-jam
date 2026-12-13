@@ -12,7 +12,8 @@ var spawn_cooldown := 0.0
 var enemies_left_to_spawn: int
 
 @onready var wave_label: Label = $"../HUD/Margin/TopLeftVBox/Wave"
-@onready var enemies_left_label: Label = $"../HUD/Margin/TopLeftVBox/EnemiesLeft"
+@onready var enemies_alive_label: Label = $"../HUD/Margin/TopLeftVBox/EnemiesAlive"
+@onready var enemy_spawns_left_label: Label = $"../HUD/Margin/TopLeftVBox/EnemySpawnsLeft"
 @onready var player: CharacterBody2D = $"../Player"
 
 
@@ -22,12 +23,13 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	var enemies_left := get_child_count()
-	if enemies_left <= 0:
+	var enemies_alive := get_child_count()
+	if enemies_alive <= 0:
 		advance_wave()
 	
 	wave_label.text = "Wave: " + str(wave)
-	enemies_left_label.text = "Enemies Left: " + str(enemies_left)
+	enemies_alive_label.text = "Enemies Alive: " + str(enemies_alive)
+	enemy_spawns_left_label.text = "Enemy Spawns Left: " + str(enemies_left_to_spawn)
 	
 	if(spawn_cooldown <= 0 and enemies_left_to_spawn > 0):
 		spawn_enemy()
@@ -50,9 +52,11 @@ func spawn_enemy():
 	add_child(instance)
 	
 	enemies_left_to_spawn -= 1
-	spawn_cooldown = base_spawn_cooldown
+	spawn_cooldown = base_spawn_cooldown * pow(0.925, wave - 1)
 
 
 func advance_wave():
 	wave += 1
+	enemies_left_to_spawn = base_enemy_amount * pow(1.25, wave - 1)
+	
 	wave_advanced.emit(wave)
