@@ -107,9 +107,8 @@ func try_damage():
 		var damage = attack * pow(1.04, rage)
 		if body.damage(damage):
 			damage(-health_siphon)
-		else:
-			hit_enemies.append(body)
-		
+			
+		hit_enemies.append(body)
 		spawn_hit_marker(damage)
 
 

@@ -23,6 +23,9 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if health <= 0:
+		return
+	
 	var direction_to_player := player.global_position - global_position
 	velocity = direction_to_player.normalized() * speed
 	
@@ -36,6 +39,9 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
+	if health <= 0:
+		return
+	
 	look_at(player.global_position)
 	rotation_degrees += 90
 	
@@ -67,7 +73,8 @@ func damage(damage: float) -> bool:
 	health -= damage
 	
 	if health <= 0:
-		queue_free()
+		animation_player.play("death")
 		return true
 	
 	return false
+	
