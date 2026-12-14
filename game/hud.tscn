@@ -210,6 +210,7 @@ text = "Enemy Spawns Left: 0"
 custom_minimum_size = Vector2(400, 30)
 layout_mode = 2
 size_flags_horizontal = 4
+offset_transform_enabled = true
 theme_override_styles/fill = SubResource("StyleBoxFlat_vasa2")
 max_value = 30.0
 step = 0.0
@@ -217,6 +218,8 @@ script = ExtResource("1_wwmge")
 raging_player_color = Color(0.83, 0.23239997, 0.30212006, 1)
 hands_color_fraction = 0.8
 drain_time = 4.0
+shake_strength = 4.0
+shake_interval = 0.04
 
 [node name="Label" type="Label" parent="Margin/RageBar" unique_id=53144503]
 layout_mode = 1
