@@ -136,8 +136,7 @@ func rage_ult():
 
 
 func death():
-	animation_player.stop()
-	animation_player.play("RESET")
+	velocity = Vector2.ZERO
 	get_tree().paused = true
 	hud.play_death_animation()
 
@@ -179,6 +178,7 @@ func _on_hud_full_rage() -> void:
 
 
 func _on_hud_retry() -> void:
+	animation_player.stop()
 	get_tree().paused = false
 	
 	global_position = Vector2.ZERO
