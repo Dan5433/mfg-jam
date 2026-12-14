@@ -136,6 +136,8 @@ func rage_ult():
 
 
 func death():
+	animation_player.stop()
+	animation_player.play("RESET")
 	get_tree().paused = true
 	hud.play_death_animation()
 
