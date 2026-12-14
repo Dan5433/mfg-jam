@@ -10,6 +10,13 @@ func _ready() -> void:
 	get_tree().paused = false
 
 
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("fullscreen"):
+		var mode := DisplayServer.window_get_mode()
+		var is_window := mode != DisplayServer.WINDOW_MODE_FULLSCREEN
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if is_window else DisplayServer.WINDOW_MODE_WINDOWED)
+
+
 func _on_play_pressed() -> void:
 	get_tree().change_scene_to_file("res://game/game.tscn")
 

@@ -10,7 +10,7 @@ func _ready() -> void:
 	record_bus_id = AudioServer.get_bus_index("Record")
 	
 	# wait so hardware stream doesnt bug out
-	await get_tree().create_timer(0.05).timeout
+	await get_tree().create_timer(0.1).timeout
 	play()
 
 
