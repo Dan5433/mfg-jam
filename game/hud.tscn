@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dvg82kpqrmqnq" path="res://game/volume_bar.gd" id="2_6det4"]
 [ext_resource type="Script" uid="uid://b3dbw6bjtyb6c" path="res://game/stamina_bar.gd" id="4_iik6b"]
 [ext_resource type="Texture2D" uid="uid://lu1c0onjxnqj" path="res://sprites/square.png" id="5_kx4u5"]
+[ext_resource type="Script" uid="uid://p71cmmd4peqs" path="res://game/label.gd" id="5_u3slf"]
 [ext_resource type="Script" uid="uid://d1sl1jbllclbd" path="res://game/pause_screen.gd" id="6_iik6b"]
 [ext_resource type="Script" uid="uid://3duxg57kgfmm" path="res://scripts/volume_bar_stream.gd" id="6_kx4u5"]
 
@@ -307,6 +308,20 @@ grow_vertical = 2
 text = "Stamina"
 vertical_alignment = 1
 
+[node name="WaveAdvanced" type="MarginContainer" parent="Margin" unique_id=246807526]
+layout_mode = 2
+theme_override_constants/margin_bottom = 250
+
+[node name="Label" type="Label" parent="Margin/WaveAdvanced" unique_id=2131471588]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 90
+text = "Wave 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("5_u3slf")
+fade_time = 6.0
+
 [node name="DeathScreen" type="ColorRect" parent="." unique_id=530544596]
 process_mode = 3
 anchors_preset = 15
@@ -439,6 +454,7 @@ volume_bar = NodePath("../Margin/VolumeBar")
 
 [connection signal="retry" from="." to="Margin/RageBar" method="_on_hud_retry"]
 [connection signal="retry" from="." to="Margin/BottomVBox/StaminaBar" method="_on_hud_retry"]
+[connection signal="wave_changed" from="." to="Margin/WaveAdvanced/Label" method="_on_hud_wave_changed"]
 [connection signal="value_changed" from="Margin/RageBar" to="." method="_on_rage_bar_value_changed"]
 [connection signal="pressed" from="DeathScreen/CenterContainer/VBoxContainer/Retry" to="." method="_on_retry_pressed"]
 [connection signal="pressed" from="DeathScreen/CenterContainer/VBoxContainer/TitleScreen" to="." method="_on_title_screen_pressed"]

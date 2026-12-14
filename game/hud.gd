@@ -3,6 +3,7 @@ extends CanvasLayer
 signal rage_changed(value: float)
 signal full_rage
 signal retry
+signal wave_changed(wave: int)
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var health_bar: ProgressBar = $Margin/BottomVBox/HealthBar
@@ -43,3 +44,7 @@ func _on_retry_pressed() -> void:
 
 func _on_title_screen_pressed() -> void:
 	get_tree().change_scene_to_file("res://title_screen/title_screen.tscn")
+
+
+func _on_enemy_manager_wave_advanced(wave: int) -> void:
+	wave_changed.emit(wave)
